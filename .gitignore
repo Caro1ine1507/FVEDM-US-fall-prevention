@@ -1,0 +1,19 @@
+# Generated analysis outputs
+outputs/
+
+# Python caches
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Vensim binary/temporary simulation files
+*.vdf
+*.vdfx
+*.2df
+*.log
+
+# OS / editor metadata
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+title: "FVEDM Replication Materials: US Older Adult Fall Prevention System Dynamics Simulation (2025–2045)"
+message: "If you use this model, data, or code, please cite the accompanying manuscript and this repository."
+type: software
+authors:
+  - family-names: Sun
+    given-names: Fenglin
+    affiliation: "School of Government, Beijing Normal University, Beijing, China"
+  - family-names: Nie
+    given-names: Peng
+    affiliation: "School of Economics and Finance, Xi'an Jiaotong University, Xi'an, China"
+  - family-names: Ma
+    given-names: Zhaowen
+    affiliation: "School of Government, Beijing Normal University, Beijing, China"
+  - family-names: Liu
+    given-names: Shiyong
+    affiliation: "Center for Governance Studies, Beijing Normal University, Zhuhai, China"
+    email: "liushiyong@bnu.edu.cn"
+repository-code: "https://github.com/Caro1ine1507/FVEDM-US-fall-prevention"
+license: MIT
+keywords:
+  - older adults
+  - accidental falls
+  - fall prevention
+  - system dynamics
+  - resource allocation
+  - public health expenditure
