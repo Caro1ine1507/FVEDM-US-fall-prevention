@@ -1,0 +1,2522 @@
+{UTF-8}
+joint search age sex budget allocation share[OldAge,Sex]=
+	joint search normalized age budget share[OldAge]
+	  * joint search population sex share within age[OldAge,Sex]
+	~	dmnl
+	~		|
+
+joint search annual budget cap=
+	7.30771e+006
+	~	dollar/Year
+	~		|
+
+joint search budget code=
+	0
+	~	dmnl
+	~		~	:SUPPLEMENTARY 
+	|
+
+joint search configuration code=
+	0
+	~	dmnl
+	~		~	:SUPPLEMENTARY 
+	|
+
+joint search mode selector=
+	1
+	~	dmnl
+	~		|
+
+joint search normalized age budget share[OldAge]=
+	joint search age budget weight[OldAge]
+	  / MAX(1e-006,joint search age budget weight total)
+	~	dmnl
+	~		|
+
+joint search population sex share within age[OldAge,Sex]=
+	population[OldAge,Sex]
+	  / MAX(1,SUM(population[OldAge,Sex!]))
+	~	dmnl
+	~		|
+
+joint search programme participation[OldAge,Programme]=
+	0
+	~	dmnl
+	~		|
+
+joint search programme selection[OldAge,Programme]=
+	0
+	~	dmnl
+	~		|
+
+joint search scenario code=
+	0
+	~	dmnl
+	~		~	:SUPPLEMENTARY 
+	|
+
+annual public budget overspend=
+	IF THEN ELSE(portfolio budget constraint selector = 1, MAX(0, SUM(annual public payer programme expenditure by group\
+		[OldAge
+	!,Sex!]) - applied annual total public programme budget cap), 0)
+	~	dollar/Year
+	~		~	:SUPPLEMENTARY 
+	|
+
+annual public payer budget deficit by group[OldAge,Sex]=
+	MAX(0,-annual net public payer budget saving by group[OldAge,Sex])
+	~	dollar/Year
+	~		|
+
+portfolio pair only effect increment C01 C03[OldAge,Sex,Portfolio]=
+	MAX(0, portfolio joint participation C01 C03[OldAge,Sex,Portfolio] - portfolio triple participation C01 C02 C03\
+		[OldAge,
+Sex,Portfolio] - portfolio triple participation C01 C03 C04[OldAge,Sex,Portfolio]) * \
+		(MIN(1, MAX(0, 1 - (1 - programme realized effectiveness
+[OldAge,Sex,C01]) * (1 - programme realized effectiveness[OldAge,Sex,C03]) * EXP(pair health interaction beta C01 C03\
+		[OldAge
+,Sex]))) - (1 - (1 - programme realized effectiveness[OldAge,Sex,C01]) * (1 - programme realized effectiveness\
+		[OldAge,Sex
+,C03])))
+	~	dmnl
+	~		|
+
+cumulative avoided nonfatal fall cases by group[OldAge,Sex]= INTEG (
+	annual avoided nonfatal fall case accumulation by group[OldAge,Sex]
+	  - annual excess nonfatal fall case accumulation by group[OldAge,Sex],
+		0)
+	~	case
+	~		~	:SUPPLEMENTARY 
+	|
+
+portfolio pair only effect increment C02 C03[OldAge,Sex,Portfolio]=
+	MAX(0, portfolio joint participation C02 C03[OldAge,Sex,Portfolio] - portfolio triple participation C01 C02 C03\
+		[OldAge,
+	Sex,Portfolio] - portfolio triple participation C02 C03 C04[OldAge,Sex,Portfolio]) *\
+		 (MIN(1, MAX(0, 1 - (1 - programme realized effectiveness
+	[OldAge,Sex,C02]) * (1 - programme realized effectiveness[OldAge,Sex,C03]) * EXP(pair health interaction beta C02 C03\
+		[OldAge
+	,Sex]))) - (1 - (1 - programme realized effectiveness[OldAge,Sex,C02]) * (1 - programme realized effectiveness\
+		[OldAge,Sex
+	,C03])))
+	~	dmnl
+	~		|
+
+annual avoided nonfatal fall case accumulation by group[OldAge,Sex]=
+	MAX(0,avoided nonfatal fall cases by group[OldAge,Sex])
+	~	case/Year
+	~		|
+
+applied annual total public programme budget cap=
+	 IF THEN ELSE(
+	    joint search mode selector = 1,
+	    joint search annual budget cap,
+	    annual total public programme budget cap
+	  )
+	~	dollar/Year
+	~		|
+
+annual shared resource saving accumulation by group[OldAge,Sex]=
+	annual shared resource saving by group[OldAge,Sex]
+	~	dollar/Year
+	~		|
+
+annual excess nonfatal fall case accumulation by group[OldAge,Sex]=
+	MAX(0,-avoided nonfatal fall cases by group[OldAge,Sex])
+	~	case/Year
+	~		|
+
+selected portfolio shared resource saving per participant[OldAge,Sex]=
+	SUM(selected portfolio switch[OldAge,Sex,Portfolio!]
+	    * portfolio shared resource saving per participant[OldAge,Sex,Portfolio!])
+	~	dollar/(person*Year)
+	~		|
+
+selected portfolio burden capacity factor[OldAge,Sex]=
+	SUM(selected portfolio switch[OldAge,Sex,Portfolio!]
+	    * portfolio burden capacity factor[OldAge,Sex,Portfolio!])
+	~	dmnl
+	~		~	:SUPPLEMENTARY 
+	|
+
+cumulative intervention expenditure by group[OldAge,Sex]= INTEG (
+	annual intervention expenditure accumulation by group[OldAge,Sex],
+		0)
+	~	dollar
+	~		~	:SUPPLEMENTARY 
+	|
+
+joint search age budget weight total=
+	SUM(joint search age budget weight[OldAge!])
+	~	dmnl
+	~		|
+
+annual intervention expenditure accumulation by group[OldAge,Sex]=
+	annual intervention expenditure by group[OldAge,Sex]
+	~	dollar/Year
+	~		|
+
+cumulative net public payer budget saving by group[OldAge,Sex]= INTEG (
+	annual positive public payer budget saving by group[OldAge,Sex]-annual public payer budget deficit by group\
+		[OldAge,Sex],
+		0)
+	~	dollar
+	~		~	:SUPPLEMENTARY 
+	|
+
+portfolio triple participation C01 C02 C04[OldAge,Sex,Portfolio]=
+	(1 - portfolio effective common participation weight[OldAge,Sex,Portfolio]) * portfolio exposure C01\
+		[OldAge,Sex,Portfolio
+	] * portfolio exposure C02[OldAge,Sex,Portfolio] * portfolio exposure C04[OldAge,Sex\
+		,Portfolio] + portfolio effective common participation weight
+	[OldAge,Sex,Portfolio] * MIN(MIN(portfolio exposure C01[OldAge,Sex,Portfolio], portfolio exposure C02\
+		[OldAge,Sex,Portfolio
+	]), portfolio exposure C04[OldAge,Sex,Portfolio])
+	~	dmnl
+	~		|
+
+annual shared resource saving by group[OldAge,Sex]=
+	 applied eligible population[OldAge,Sex]
+	  * budget feasible prevention coverage[OldAge,Sex]
+	  * selected portfolio shared resource saving per participant[OldAge,Sex]
+	~	dollar/Year
+	~		|
+
+cumulative shared resource saving by group[OldAge,Sex]= INTEG (
+	annual shared resource saving accumulation by group[OldAge,Sex],
+		0)
+	~	dollar
+	~		~	:SUPPLEMENTARY 
+	|
+
+joint search age budget weight[OldAge]=
+	1
+	~	dmnl
+	~		|
+
+annual positive public payer budget saving by group[OldAge,Sex]=
+	MAX(0,annual net public payer budget saving by group[OldAge,Sex])
+	~	dollar/Year
+	~		|
+
+selected portfolio extra health interaction effect[OldAge,Sex]=
+	SUM(selected portfolio switch[OldAge,Sex,Portfolio!]
+	    * portfolio extra health interaction effect[OldAge,Sex,Portfolio!])
+	~	dmnl
+	~		~	:SUPPLEMENTARY 
+	|
+
+portfolio maximum single programme load[OldAge,Sex,Portfolio]=
+	MAX(
+	  MAX(
+	    portfolio programme membership[Portfolio,C01]
+	    * portfolio programme participation fraction[OldAge,Sex,Portfolio,C01]
+	    * programme burden weight[C01],
+	    portfolio programme membership[Portfolio,C02]
+	    * portfolio programme participation fraction[OldAge,Sex,Portfolio,C02]
+	    * programme burden weight[C02]
+	  ),
+	  MAX(
+	    portfolio programme membership[Portfolio,C03]
+	    * portfolio programme participation fraction[OldAge,Sex,Portfolio,C03]
+	    * programme burden weight[C03],
+	    portfolio programme membership[Portfolio,C04]
+	    * portfolio programme participation fraction[OldAge,Sex,Portfolio,C04]
+	    * programme burden weight[C04]
+	  )
+	)
+	~	hour/(person*Year)
+	~		|
+
+portfolio burden overload ratio[OldAge,Sex,Portfolio]=
+	portfolio incremental combination load[OldAge,Sex,Portfolio]
+	  / MAX(1e-006,portfolio incremental burden tolerance[OldAge,Sex])
+	~	dmnl
+	~		|
+
+portfolio incremental combination load[OldAge,Sex,Portfolio]=
+	MAX(
+	  0,
+	  portfolio programme load[OldAge,Sex,Portfolio]
+	  - portfolio maximum single programme load[OldAge,Sex,Portfolio]
+	)
+	~	hour/(person*Year)
+	~	Incremental participant time burden relative to the heaviest constituent single program
+	|
+
+portfolio coordination cost fraction[OldAge,Sex,Portfolio]
+	~	dmnl
+	~		|
+
+portfolio net implementation saving per participant[OldAge,Sex,Portfolio]=
+	portfolio shared resource saving per participant[OldAge,Sex,Portfolio]
+	- portfolio coordination cost per participant[OldAge,Sex,Portfolio]
+	~	dollar/(person*Year)
+	~		~	:SUPPLEMENTARY 
+	|
+
+portfolio shared resource saving per participant[OldAge,Sex,Portfolio]=
+	MIN(baseline portfolio annual cost per participant[OldAge,Sex,Portfolio], MAX(0, portfolio resource sharing fraction\
+		[OldAge
+	,Sex,Portfolio] * portfolio cost multiplier[OldAge,Sex,Portfolio] * (portfolio joint participation C01 C02\
+		[OldAge,Sex,Portfolio
+	] * MIN(programme potentially shareable cost per participant[C01], programme potentially shareable cost per participant\
+		[
+	C02]) + portfolio joint participation C01 C03[OldAge,Sex,Portfolio] * MIN(programme potentially shareable cost per participant
+	[C01], programme potentially shareable cost per participant[C03]) + portfolio joint participation C01 C04\
+		[OldAge,Sex,Portfolio
+	] * MIN(programme potentially shareable cost per participant[C01], programme potentially shareable cost per participant\
+		[
+	C04]) + portfolio joint participation C02 C03[OldAge,Sex,Portfolio] * MIN(programme potentially shareable cost per participant
+	[C02], programme potentially shareable cost per participant[C03]) + portfolio joint participation C02 C04\
+		[OldAge,Sex,Portfolio
+	] * MIN(programme potentially shareable cost per participant[C02], programme potentially shareable cost per participant\
+		[
+	C04]) + portfolio joint participation C03 C04[OldAge,Sex,Portfolio] * MIN(programme potentially shareable cost per participant
+	[C03], programme potentially shareable cost per participant[C04]) - portfolio triple participation C01 C02 C03\
+		[OldAge,Sex
+	,Portfolio] * MIN(MIN(programme potentially shareable cost per participant[C01], programme potentially shareable cost per participant
+	[C02]), programme potentially shareable cost per participant[C03]) - portfolio triple participation C01 C02 C04\
+		[OldAge,Sex
+	,Portfolio] * MIN(MIN(programme potentially shareable cost per participant[C01], programme potentially shareable cost per participant
+	[C02]), programme potentially shareable cost per participant[C04]) - portfolio triple participation C01 C03 C04\
+		[OldAge,Sex
+	,Portfolio] * MIN(MIN(programme potentially shareable cost per participant[C01], programme potentially shareable cost per participant
+	[C03]), programme potentially shareable cost per participant[C04]) - portfolio triple participation C02 C03 C04\
+		[OldAge,Sex
+	,Portfolio] * MIN(MIN(programme potentially shareable cost per participant[C02], programme potentially shareable cost per participant
+	[C03]), programme potentially shareable cost per participant[C04]))))
+	~	dollar/(person*Year)
+	~	Shareable annual unit cost per participant avoided when combining programs (0 if none). Two-program participants save at most the smaller shareable unit cost; three-program participants subtract the triple minimum to avoid double counting.
+	|
+
+portfolio burden excess[OldAge,Sex,Portfolio]=
+	MAX(
+	  0,
+	  portfolio incremental combination load[OldAge,Sex,Portfolio]
+	  - portfolio incremental burden tolerance[OldAge,Sex]
+	)
+	~	hour/(person*Year)
+	~		~	:SUPPLEMENTARY 
+	|
+
+portfolio incremental burden tolerance[OldAge,Sex]
+	~	hour/(person*Year)
+	~		|
+
+portfolio burden capacity factor[OldAge,Sex,Portfolio]=
+	IF THEN ELSE(
+	  portfolio adherence mechanism selector = 0,
+	  1,
+	  EXP(-portfolio burden overload ratio[OldAge,Sex,Portfolio])
+	)
+	~	dmnl
+	~		|
+
+portfolio realised burden load[OldAge,Sex,Portfolio]=
+	SUM(portfolio programme membership[Portfolio,Programme!] * portfolio realised participation fraction\
+		[OldAge,Sex,Portfolio,Programme!] * programme burden weight[Programme!])
+	~	hour/(person*Year)
+	~		~	:SUPPLEMENTARY 
+	|
+
+programme burden weight[Programme]
+	~	hour/(person*Year)
+	~		|
+
+portfolio triple effect increment C01 C03 C04[OldAge,Sex,Portfolio]=
+	portfolio triple participation C01 C03 C04[OldAge,Sex,Portfolio] * (MIN(1, MAX(0, 1 \
+		- (1 - programme realized effectiveness[OldAge,Sex,C01]) * (1 - programme realized effectiveness\
+		[OldAge,Sex,C03]) * (1 - programme realized effectiveness[OldAge,Sex,C04]) * EXP(pair health interaction beta C01 C03\
+		[OldAge,Sex] + pair health interaction beta C01 C04[OldAge,Sex] + pair health interaction beta C03 C04\
+		[OldAge,Sex]))) - (1 - (1 - programme realized effectiveness[OldAge,Sex,C01]) * (1 \
+		- programme realized effectiveness[OldAge,Sex,C03]) * (1 - programme realized effectiveness\
+		[OldAge,Sex,C04])))
+	~	dmnl
+	~		|
+
+portfolio triple effect increment C02 C03 C04[OldAge,Sex,Portfolio]=
+	portfolio triple participation C02 C03 C04[OldAge,Sex,Portfolio] * (MIN(1, MAX(0, 1 \
+		- (1 - programme realized effectiveness[OldAge,Sex,C02]) * (1 - programme realized effectiveness\
+		[OldAge,Sex,C03]) * (1 - programme realized effectiveness[OldAge,Sex,C04]) * EXP(pair health interaction beta C02 C03\
+		[OldAge,Sex] + pair health interaction beta C02 C04[OldAge,Sex] + pair health interaction beta C03 C04\
+		[OldAge,Sex]))) - (1 - (1 - programme realized effectiveness[OldAge,Sex,C02]) * (1 \
+		- programme realized effectiveness[OldAge,Sex,C03]) * (1 - programme realized effectiveness\
+		[OldAge,Sex,C04])))
+	~	dmnl
+	~		|
+
+portfolio pair only effect increment C01 C04[OldAge,Sex,Portfolio]=
+	MAX(0, portfolio joint participation C01 C04[OldAge,Sex,Portfolio] - portfolio triple participation C01 C02 C04\
+		[OldAge,
+	Sex,Portfolio] - portfolio triple participation C01 C03 C04[OldAge,Sex,Portfolio]) *\
+		 (MIN(1, MAX(0, 1 - (1 - programme realized effectiveness
+	[OldAge,Sex,C01]) * (1 - programme realized effectiveness[OldAge,Sex,C04]) * EXP(pair health interaction beta C01 C04\
+		[OldAge
+	,Sex]))) - (1 - (1 - programme realized effectiveness[OldAge,Sex,C01]) * (1 - programme realized effectiveness\
+		[OldAge,Sex
+	,C04])))
+	~	dmnl
+	~		|
+
+portfolio triple participation C01 C03 C04[OldAge,Sex,Portfolio]=
+	(1 - portfolio effective common participation weight[OldAge,Sex,Portfolio]) * portfolio exposure C01\
+		[OldAge,Sex,Portfolio
+	] * portfolio exposure C03[OldAge,Sex,Portfolio] * portfolio exposure C04[OldAge,Sex\
+		,Portfolio] + portfolio effective common participation weight
+	[OldAge,Sex,Portfolio] * MIN(MIN(portfolio exposure C01[OldAge,Sex,Portfolio], portfolio exposure C03\
+		[OldAge,Sex,Portfolio
+	]), portfolio exposure C04[OldAge,Sex,Portfolio])
+	~	dmnl
+	~		|
+
+portfolio pair only effect increment C02 C04[OldAge,Sex,Portfolio]=
+	MAX(0, portfolio joint participation C02 C04[OldAge,Sex,Portfolio] - portfolio triple participation C01 C02 C04\
+		[OldAge,
+	Sex,Portfolio] - portfolio triple participation C02 C03 C04[OldAge,Sex,Portfolio]) *\
+		 (MIN(1, MAX(0, 1 - (1 - programme realized effectiveness
+	[OldAge,Sex,C02]) * (1 - programme realized effectiveness[OldAge,Sex,C04]) * EXP(pair health interaction beta C02 C04\
+		[OldAge
+	,Sex]))) - (1 - (1 - programme realized effectiveness[OldAge,Sex,C02]) * (1 - programme realized effectiveness\
+		[OldAge,Sex
+	,C04])))
+	~	dmnl
+	~		|
+
+portfolio extra health interaction effect[OldAge,Sex,Portfolio]=
+	IF THEN ELSE(Time < policy implementation start year, 0,
+	portfolio pair only effect increment C01 C02[OldAge,Sex,Portfolio] +
+	portfolio pair only effect increment C01 C03[OldAge,Sex,Portfolio] +
+	portfolio pair only effect increment C01 C04[OldAge,Sex,Portfolio] +
+	portfolio pair only effect increment C02 C03[OldAge,Sex,Portfolio] +
+	portfolio pair only effect increment C02 C04[OldAge,Sex,Portfolio] +
+	portfolio pair only effect increment C03 C04[OldAge,Sex,Portfolio] +
+	portfolio triple effect increment C01 C02 C03[OldAge,Sex,Portfolio] +
+	portfolio triple effect increment C01 C02 C04[OldAge,Sex,Portfolio] +
+	portfolio triple effect increment C01 C03 C04[OldAge,Sex,Portfolio] +
+	portfolio triple effect increment C02 C03 C04[OldAge,Sex,Portfolio]
+	)
+	~	dmnl
+	~		|
+
+portfolio triple effect increment C01 C02 C04[OldAge,Sex,Portfolio]=
+	portfolio triple participation C01 C02 C04[OldAge,Sex,Portfolio] * (MIN(1, MAX(0, 1 \
+		- (1 - programme realized effectiveness[OldAge,Sex,C01]) * (1 - programme realized effectiveness\
+		[OldAge,Sex,C02]) * (1 - programme realized effectiveness[OldAge,Sex,C04]) * EXP(pair health interaction beta C01 C02\
+		[OldAge,Sex] + pair health interaction beta C01 C04[OldAge,Sex] + pair health interaction beta C02 C04\
+		[OldAge,Sex]))) - (1 - (1 - programme realized effectiveness[OldAge,Sex,C01]) * (1 \
+		- programme realized effectiveness[OldAge,Sex,C02]) * (1 - programme realized effectiveness\
+		[OldAge,Sex,C04])))
+	~	dmnl
+	~		|
+
+portfolio triple effect increment C01 C02 C03[OldAge,Sex,Portfolio] =
+	portfolio triple participation C01 C02 C03[OldAge,Sex,Portfolio] * (MIN(1, MAX(0, 1 \
+		- (1 - programme realized effectiveness[OldAge,Sex,C01]) * (1 - programme realized effectiveness\
+		[OldAge,Sex,C02]) * (1 - programme realized effectiveness[OldAge,Sex,C03]) * EXP(pair health interaction beta C01 C02\
+		[OldAge,Sex] + pair health interaction beta C01 C03[OldAge,Sex] + pair health interaction beta C02 C03\
+		[OldAge,Sex]))) - (1 - (1 - programme realized effectiveness[OldAge,Sex,C01]) * (1 \
+		- programme realized effectiveness[OldAge,Sex,C02]) * (1 - programme realized effectiveness\
+		[OldAge,Sex,C03])))
+	~	dmnl
+	~		|
+
+portfolio pair only effect increment C03 C04[OldAge,Sex,Portfolio] =
+	MAX(0, portfolio joint participation C03 C04[OldAge,Sex,Portfolio] - portfolio triple participation C01 C03 C04\
+		[OldAge,Sex,Portfolio] - portfolio triple participation C02 C03 C04[OldAge,Sex,Portfolio\
+		]) * (MIN(1, MAX(0, 1 - (1 - programme realized effectiveness[OldAge,Sex,C03]) * (1\
+		 - programme realized effectiveness[OldAge,Sex,C04]) * EXP(pair health interaction beta C03 C04\
+		[OldAge,Sex]))) - (1 - (1 - programme realized effectiveness[OldAge,Sex,C03]) * (1 \
+		- programme realized effectiveness[OldAge,Sex,C04])))
+	~	dmnl
+	~		|
+
+pair health interaction beta C02 C04[OldAge,Sex]
+	~	dmnl
+	~		|
+
+pair health interaction beta C03 C04[OldAge,Sex]
+	~	dmnl
+	~		|
+
+pair health interaction beta C01 C02[OldAge,Sex]
+	~	dmnl
+	~		|
+
+portfolio health interaction mechanism selector=
+	 1
+	~	dmnl
+	~		|
+
+pair health interaction beta C01 C04[OldAge,Sex]
+	~	dmnl
+	~		|
+
+pair health interaction beta C02 C03[OldAge,Sex]
+	~	dmnl
+	~		|
+
+pair health interaction beta C01 C03[OldAge,Sex]
+	~	dmnl
+	~		|
+
+portfolio pair only effect increment C01 C02[OldAge,Sex,Portfolio]=
+	MAX(0, portfolio joint participation C01 C02[OldAge,Sex,Portfolio] - portfolio triple participation C01 C02 C03\
+		[OldAge,Sex,Portfolio] - portfolio triple participation C01 C02 C04[OldAge,Sex,Portfolio\
+		]) * (MIN(1, MAX(0, 1 - (1 - programme realized effectiveness[OldAge,Sex,C01]) * (1\
+		 - programme realized effectiveness[OldAge,Sex,C02]) * EXP(pair health interaction beta C01 C02\
+		[OldAge,Sex]))) - (1 - (1 - programme realized effectiveness[OldAge,Sex,C01]) * (1 \
+		- programme realized effectiveness[OldAge,Sex,C02])))
+	~	dmnl
+	~	Incremental effectiveness gain among participants exposed to both C01 and C02
+	|
+
+portfolio fraction in two or more programme[OldAge,Sex,Portfolio]=
+	MAX(0, portfolio joint participation C01 C02[OldAge,Sex,Portfolio] + portfolio joint participation C01 C03\
+		[OldAge,Sex,Portfolio] + portfolio joint participation C01 C04[OldAge,Sex,Portfolio\
+		] + portfolio joint participation C02 C03[OldAge,Sex,Portfolio] + portfolio joint participation C02 C04\
+		[OldAge,Sex,Portfolio] + portfolio joint participation C03 C04[OldAge,Sex,Portfolio\
+		] - 2 * (portfolio triple participation C01 C02 C03[OldAge,Sex,Portfolio] + portfolio triple participation C01 C02 C04\
+		[OldAge,Sex,Portfolio] + portfolio triple participation C01 C03 C04[OldAge,Sex,Portfolio\
+		] + portfolio triple participation C02 C03 C04[OldAge,Sex,Portfolio]))
+	~	dmnl
+	~		~	:SUPPLEMENTARY 
+	|
+
+portfolio triple participation C02 C03 C04[OldAge,Sex,Portfolio]=
+	(1 - portfolio effective common participation weight[OldAge,Sex,Portfolio]) * portfolio exposure C02\
+		[OldAge,Sex,Portfolio] * portfolio exposure C03[OldAge,Sex,Portfolio] * portfolio exposure C04\
+		[OldAge,Sex,Portfolio] + portfolio effective common participation weight[OldAge,Sex\
+		,Portfolio] * MIN(MIN(portfolio exposure C02[OldAge,Sex,Portfolio], portfolio exposure C03\
+		[OldAge,Sex,Portfolio]), portfolio exposure C04[OldAge,Sex,Portfolio])
+	~	dmnl
+	~		|
+
+portfolio joint participation C02 C04[OldAge,Sex,Portfolio]=
+	(1 - portfolio effective common participation weight[OldAge,Sex,Portfolio]) * portfolio exposure C02\
+		[OldAge,Sex,Portfolio] * portfolio exposure C04[OldAge,Sex,Portfolio] + portfolio effective common participation weight\
+		[OldAge,Sex,Portfolio] * MIN(portfolio exposure C02[OldAge,Sex,Portfolio], portfolio exposure C04\
+		[OldAge,Sex,Portfolio])
+	~	dmnl
+	~		|
+
+portfolio joint participation C03 C04[OldAge,Sex,Portfolio]=
+	(1 - portfolio effective common participation weight[OldAge,Sex,Portfolio]) * portfolio exposure C03\
+		[OldAge,Sex,Portfolio] * portfolio exposure C04[OldAge,Sex,Portfolio] + portfolio effective common participation weight\
+		[OldAge,Sex,Portfolio] * MIN(portfolio exposure C03[OldAge,Sex,Portfolio], portfolio exposure C04\
+		[OldAge,Sex,Portfolio])
+	~	dmnl
+	~		|
+
+portfolio triple participation C01 C02 C03[OldAge,Sex,Portfolio]=
+	(1 - portfolio effective common participation weight[OldAge,Sex,Portfolio]) * portfolio exposure C01\
+		[OldAge,Sex,Portfolio] * portfolio exposure C02[OldAge,Sex,Portfolio] * portfolio exposure C03\
+		[OldAge,Sex,Portfolio] + portfolio effective common participation weight[OldAge,Sex\
+		,Portfolio] * MIN(MIN(portfolio exposure C01[OldAge,Sex,Portfolio], portfolio exposure C02\
+		[OldAge,Sex,Portfolio]), portfolio exposure C03[OldAge,Sex,Portfolio])
+	~	dmnl
+	~		|
+
+portfolio joint participation C02 C03[OldAge,Sex,Portfolio]=
+	(1 - portfolio effective common participation weight[OldAge,Sex,Portfolio]) * portfolio exposure C02\
+		[OldAge,Sex,Portfolio] * portfolio exposure C03[OldAge,Sex,Portfolio] + portfolio effective common participation weight\
+		[OldAge,Sex,Portfolio] * MIN(portfolio exposure C02[OldAge,Sex,Portfolio], portfolio exposure C03\
+		[OldAge,Sex,Portfolio])
+	~	dmnl
+	~		|
+
+programme potentially shareable cost per participant[Programme]
+	~	dollar/(person*Year)
+	~		|
+
+baseline portfolio annual cost per participant[OldAge,Sex,Portfolio]=
+	SUM(portfolio programme membership[Portfolio,Programme!] * portfolio programme participation fraction\
+		[OldAge,Sex,Portfolio,Programme!] * programme annual cost per participant[OldAge,Sex\
+		,Programme!]) * portfolio cost multiplier[OldAge,Sex,Portfolio]
+	~	dollar/(Year*person)
+	~		|
+
+portfolio joint participation C01 C03[OldAge,Sex,Portfolio]=
+	(1 - portfolio effective common participation weight[OldAge,Sex,Portfolio]) * portfolio exposure C01\
+		[OldAge,Sex,Portfolio] * portfolio exposure C03[OldAge,Sex,Portfolio] + portfolio effective common participation weight\
+		[OldAge,Sex,Portfolio] * MIN(portfolio exposure C01[OldAge,Sex,Portfolio], portfolio exposure C03\
+		[OldAge,Sex,Portfolio])
+	~	dmnl
+	~		|
+
+portfolio joint participation C01 C04[OldAge,Sex,Portfolio]=
+	(1 - portfolio effective common participation weight[OldAge,Sex,Portfolio]) * portfolio exposure C01\
+		[OldAge,Sex,Portfolio] * portfolio exposure C04[OldAge,Sex,Portfolio] + portfolio effective common participation weight\
+		[OldAge,Sex,Portfolio] * MIN(portfolio exposure C01[OldAge,Sex,Portfolio], portfolio exposure C04\
+		[OldAge,Sex,Portfolio])
+	~	dmnl
+	~		|
+
+portfolio coordination cost per participant[OldAge,Sex,Portfolio]=
+	portfolio coordination cost fraction[OldAge,Sex,Portfolio]
+	* portfolio shared resource saving per participant[OldAge,Sex,Portfolio]
+	~	dollar/(Year*person)
+	~		|
+
+portfolio resource mechanism selector=
+	1
+	~	dmnl
+	~		|
+
+portfolio joint participation C01 C02[OldAge,Sex,Portfolio]=
+	(1 - portfolio effective common participation weight[OldAge,Sex,Portfolio]) * portfolio exposure C01\
+		[OldAge,Sex,Portfolio] * portfolio exposure C02[OldAge,Sex,Portfolio] + portfolio effective common participation weight\
+		[OldAge,Sex,Portfolio] * MIN(portfolio exposure C01[OldAge,Sex,Portfolio], portfolio exposure C02\
+		[OldAge,Sex,Portfolio])
+	~	dmnl
+	~		|
+
+portfolio effective common participation weight[OldAge,Sex,Portfolio]=
+	IF THEN ELSE(portfolio common participation mechanism selector = 0, 0, MIN(1, MAX(0,\
+		 portfolio common participation weight[OldAge,Sex,Portfolio])))
+	~	dmnl
+	~		|
+
+portfolio resource sharing fraction[OldAge,Sex,Portfolio]
+	~	dmnl
+	~		|
+
+portfolio exposure C03[OldAge,Sex,Portfolio]=
+	portfolio programme membership[Portfolio,C03] * portfolio realised participation fraction\
+		[OldAge,Sex,Portfolio,C03]
+	~	dmnl
+	~		|
+
+portfolio common participation mechanism selector=
+	1
+	~	dmnl
+	~		|
+
+portfolio common participation weight[OldAge,Sex,Portfolio]
+	~	dmnl
+	~		|
+
+portfolio exposure C01[OldAge,Sex,Portfolio]=
+	portfolio programme membership[Portfolio,C01] * portfolio realised participation fraction\
+		[OldAge,Sex,Portfolio,C01]
+	~	dmnl
+	~		|
+
+programme additional burden coefficient[Programme]
+	~	dmnl
+	~		|
+
+portfolio effectiveness after common participation[OldAge,Sex,Portfolio]=
+	IF THEN ELSE(portfolio common participation mechanism selector = 0, independent portfolio effectiveness\
+		[OldAge,Sex,Portfolio], (1 - MIN(1, MAX(0, portfolio common participation weight[OldAge\
+		,Sex,Portfolio]))) * independent portfolio effectiveness[OldAge,Sex,Portfolio] + MIN\
+		(1, MAX(0, portfolio common participation weight[OldAge,Sex,Portfolio])) * portfolio fully common participation effectiveness\
+		[OldAge,Sex,Portfolio])
+	~	dmnl
+	~		|
+
+portfolio exposure C04[OldAge,Sex,Portfolio]=
+	portfolio programme membership[Portfolio,C04] * portfolio realised participation fraction\
+		[OldAge,Sex,Portfolio,C04]
+	~	dmnl
+	~		|
+
+portfolio fully common participation effectiveness[OldAge,Sex,Portfolio]=
+	portfolio exposure C01[OldAge,Sex,Portfolio] * programme realized effectiveness[OldAge\
+		,Sex,C01] + portfolio exposure C02[OldAge,Sex,Portfolio] * programme realized effectiveness\
+		[OldAge,Sex,C02] + portfolio exposure C03[OldAge,Sex,Portfolio] * programme realized effectiveness\
+		[OldAge,Sex,C03] + portfolio exposure C04[OldAge,Sex,Portfolio] * programme realized effectiveness\
+		[OldAge,Sex,C04] - MIN(portfolio exposure C01[OldAge,Sex,Portfolio], portfolio exposure C02\
+		[OldAge,Sex,Portfolio]) * programme realized effectiveness[OldAge,Sex,C01] * programme realized effectiveness\
+		[OldAge,Sex,C02] - MIN(portfolio exposure C01[OldAge,Sex,Portfolio], portfolio exposure C03\
+		[OldAge,Sex,Portfolio]) * programme realized effectiveness[OldAge,Sex,C01] * programme realized effectiveness\
+		[OldAge,Sex,C03] - MIN(portfolio exposure C01[OldAge,Sex,Portfolio], portfolio exposure C04\
+		[OldAge,Sex,Portfolio]) * programme realized effectiveness[OldAge,Sex,C01] * programme realized effectiveness\
+		[OldAge,Sex,C04] - MIN(portfolio exposure C02[OldAge,Sex,Portfolio], portfolio exposure C03\
+		[OldAge,Sex,Portfolio]) * programme realized effectiveness[OldAge,Sex,C02] * programme realized effectiveness\
+		[OldAge,Sex,C03] - MIN(portfolio exposure C02[OldAge,Sex,Portfolio], portfolio exposure C04\
+		[OldAge,Sex,Portfolio]) * programme realized effectiveness[OldAge,Sex,C02] * programme realized effectiveness\
+		[OldAge,Sex,C04] - MIN(portfolio exposure C03[OldAge,Sex,Portfolio], portfolio exposure C04\
+		[OldAge,Sex,Portfolio]) * programme realized effectiveness[OldAge,Sex,C03] * programme realized effectiveness\
+		[OldAge,Sex,C04] + MIN(MIN(portfolio exposure C01[OldAge,Sex,Portfolio], portfolio exposure C02\
+		[OldAge,Sex,Portfolio]), portfolio exposure C03[OldAge,Sex,Portfolio]) * programme realized effectiveness\
+		[OldAge,Sex,C01] * programme realized effectiveness[OldAge,Sex,C02] * programme realized effectiveness\
+		[OldAge,Sex,C03] + MIN(MIN(portfolio exposure C01[OldAge,Sex,Portfolio], portfolio exposure C02\
+		[OldAge,Sex,Portfolio]), portfolio exposure C04[OldAge,Sex,Portfolio]) * programme realized effectiveness\
+		[OldAge,Sex,C01] * programme realized effectiveness[OldAge,Sex,C02] * programme realized effectiveness\
+		[OldAge,Sex,C04] + MIN(MIN(portfolio exposure C01[OldAge,Sex,Portfolio], portfolio exposure C03\
+		[OldAge,Sex,Portfolio]), portfolio exposure C04[OldAge,Sex,Portfolio]) * programme realized effectiveness\
+		[OldAge,Sex,C01] * programme realized effectiveness[OldAge,Sex,C03] * programme realized effectiveness\
+		[OldAge,Sex,C04] + MIN(MIN(portfolio exposure C02[OldAge,Sex,Portfolio], portfolio exposure C03\
+		[OldAge,Sex,Portfolio]), portfolio exposure C04[OldAge,Sex,Portfolio]) * programme realized effectiveness\
+		[OldAge,Sex,C02] * programme realized effectiveness[OldAge,Sex,C03] * programme realized effectiveness\
+		[OldAge,Sex,C04]
+	~	dmnl
+	~	Combined effectiveness under maximum nested participation overlap (valid for up to three programs).
+	|
+
+portfolio exposure C02[OldAge,Sex,Portfolio]=
+	portfolio programme membership[Portfolio,C02] * portfolio realised participation fraction\
+		[OldAge,Sex,Portfolio,C02]
+	~	dmnl
+	~		|
+
+portfolio adherence mechanism selector=
+	1
+	~	dmnl
+	~		|
+
+portfolio programme load[OldAge,Sex,Portfolio]=
+	SUM(portfolio programme membership[Portfolio,Programme!] * portfolio programme participation fraction\
+		[OldAge,Sex,Portfolio,Programme!] * programme burden weight[Programme!])
+	~	hour/(person*Year)
+	~		|
+
+invalid selected portfolio switch value count=
+	SUM(
+	  IF THEN ELSE(
+	    ABS(
+	      selected portfolio switch[OldAge!,Sex!,Portfolio!]
+	    ) < 1e-006
+	    :OR:
+	    ABS(
+	      selected portfolio switch[OldAge!,Sex!,Portfolio!] - 1
+	    ) < 1e-006,
+	    0,
+	    1
+	  )
+	)
+	~	dmnl
+	~		|
+
+invalid programme participation fraction count=
+	SUM(
+	  IF THEN ELSE(
+	    portfolio programme participation fraction[
+	      OldAge!,Sex!,Portfolio!,Programme!
+	    ] < 0
+	    :OR:
+	    portfolio programme participation fraction[
+	      OldAge!,Sex!,Portfolio!,Programme!
+	    ] > 1,
+	    1,
+	    0
+	  )
+	)
+	~	dmnl
+	~		|
+
+annual net direct medical cost saving by group[OldAge,Sex]=
+	annual nonfatal medical cost avoided by prevention by group[OldAge,Sex]
+	-
+	annual intervention expenditure by group[OldAge,Sex]
+	~	dollar/Year
+	~		~	:SUPPLEMENTARY 
+	|
+
+annual intervention expenditure by group[OldAge,Sex]=
+	applied eligible population[OldAge,Sex]
+	* budget feasible prevention coverage[OldAge,Sex]
+	* applied intervention cost per participant[OldAge,Sex]
+	~	dollar/Year
+	~		|
+
+portfolio programme participation fraction[OldAge,Sex,Portfolio,Programme]=
+	portfolio programme membership[Portfolio,Programme]
+	  * joint search programme participation[OldAge,Programme]
+	~	dmnl
+	~	Conditional participation fraction of each programme among people reached \
+		by the selected portfolio; exogenous decision input for portfolio \
+		optimization.
+	|
+
+annual nonfatal medical cost avoided by prevention by group[OldAge,Sex]=
+	SUM(
+	  baseline nonfatal medical cost by group[OldAge,Sex,CareSetting!]
+	  -
+	  nonfatal medical cost by group[OldAge,Sex,CareSetting!]
+	)
+	~	dollar/Year
+	~		|
+
+annual net public payer budget saving by group[OldAge,Sex]=
+	annual public payer medical cost avoided by prevention by group[OldAge,Sex]
+	-
+	annual public payer programme expenditure by group[OldAge,Sex]
+	~	dollar/Year
+	~		|
+
+portfolio input validation error count=
+	invalid portfolio selection count
+	+
+	invalid selected portfolio switch value count
+	+
+	invalid programme participation fraction count
+	~	dmnl
+	~		~	:SUPPLEMENTARY 
+	|
+
+invalid portfolio selection count=
+	SUM(
+	  IF THEN ELSE(
+	    portfolio selection error[OldAge!,Sex!] > 1e-006,
+	    1,
+	    0
+	  )
+	)
+	~	dmnl
+	~		|
+
+budget coverage capacity[OldAge,Sex]=
+	IF THEN ELSE(
+	  portfolio budget constraint selector = 1,
+	  IF THEN ELSE(
+	    applied eligible population[OldAge,Sex]
+	    * applied intervention cost per participant[OldAge,Sex]
+	    * public payer programme financing share > 0,
+	
+	    MIN(
+	      1,
+	      allocated public programme budget by group[OldAge,Sex]
+	      /
+	      (
+	        applied eligible population[OldAge,Sex]
+	        * applied intervention cost per participant[OldAge,Sex]
+	        * public payer programme financing share
+	      )
+	    ),
+	
+	    1
+	  ),
+	  1
+	)
+	~	dmnl
+	~		|
+
+budget constrained desired prevention coverage[OldAge,Sex]=
+	MIN(
+	  desired prevention coverage[OldAge,Sex],
+	  budget coverage capacity[OldAge,Sex]
+	)
+	~	dmnl
+	~		|
+
+portfolio selection error[OldAge,Sex]=
+	ABS(selected portfolio count[OldAge,Sex] - 1)
+	~	dmnl
+	~		|
+
+normalized age sex budget allocation share[OldAge,Sex]=
+	  IF THEN ELSE(joint search mode selector=1,
+	    joint search age sex budget allocation share[OldAge,Sex],
+	    IF THEN ELSE(age sex budget allocation share total>0,
+	      age sex budget allocation share[OldAge,Sex]
+	      / age sex budget allocation share total,0))
+	~	dmnl
+	~		|
+
+independent portfolio effectiveness[OldAge,Sex,Portfolio]=
+	1-PROD(1-portfolio programme membership[Portfolio,Programme!] * portfolio realised participation fraction\
+		[OldAge,Sex,Portfolio,Programme!] * programme realized effectiveness[OldAge,Sex,Programme\
+		!])
+	~	dmnl
+	~		|
+
+budget scale factor[OldAge,Sex]=
+	IF THEN ELSE(
+	  effective prevention coverage[OldAge,Sex] > 0,
+	  budget feasible prevention coverage[OldAge,Sex]
+	  / effective prevention coverage[OldAge,Sex],
+	  1
+	)
+	~	dmnl
+	~		~	:SUPPLEMENTARY 
+	|
+
+portfolio cost multiplier[OldAge,Sex,Portfolio]
+	~	dmnl
+	~		|
+
+age sex budget allocation share[OldAge,Sex]
+	~	dmnl
+	~		|
+
+age sex budget allocation share total=
+	SUM(age sex budget allocation share[OldAge!,Sex!])
+	~	dmnl
+	~		|
+
+annual total public programme budget cap
+	~	dollar/Year
+	~		|
+
+allocated public programme budget by group[OldAge,Sex]=
+	applied annual total public programme budget cap
+	  * normalized age sex budget allocation share[OldAge,Sex]
+	~	dollar/Year
+	~		|
+
+portfolio annual cost per participant[OldAge,Sex,Portfolio]=
+	IF THEN ELSE(
+	  portfolio resource mechanism selector = 0,
+	  baseline portfolio annual cost per participant[OldAge,Sex,Portfolio],
+	  MAX(
+	    0,
+	    baseline portfolio annual cost per participant[OldAge,Sex,Portfolio]
+	    - portfolio shared resource saving per participant[OldAge,Sex,Portfolio]
+	    + portfolio coordination cost per participant[OldAge,Sex,Portfolio]
+	  )
+	)
+	~	dollar/(person*Year)
+	~	Annual coordination fee per participant enrolled in two or more programs
+	|
+
+applied eligible population[OldAge,Sex]=
+	IF THEN ELSE(
+	    portfolio structure selector = 0,
+	    eligible population[OldAge,Sex],
+	    selected eligible population[OldAge,Sex])
+	~	person
+	~		|
+
+portfolio member count[Portfolio]=
+	SUM(portfolio programme membership[Portfolio,Programme!])
+	~	dmnl
+	~		~	:SUPPLEMENTARY 
+	|
+
+portfolio effect interaction multiplier[OldAge,Sex,Portfolio]
+	~	dmnl
+	~		|
+
+population prevention reach[OldAge,Sex]=
+	IF THEN ELSE(
+	  portfolio structure selector = 0,
+	
+	  effective prevention coverage[OldAge,Sex],
+	
+	  MIN(
+	    1,
+	    MAX(
+	      0,
+	      budget feasible prevention coverage[OldAge,Sex]
+	      * applied eligible population[OldAge,Sex]
+	      / MAX(1, population[OldAge,Sex])
+	    )
+	  )
+	)
+	~	dmnl
+	~		|
+
+unconstrained public programme expenditure by group[OldAge,Sex]=
+	applied eligible population[OldAge,Sex]
+	* desired prevention coverage[OldAge,Sex]
+	* applied intervention cost per participant[OldAge,Sex]
+	* public payer programme financing share
+	~	dollar/Year
+	~		~	:SUPPLEMENTARY 
+	|
+
+selected portfolio effectiveness[OldAge,Sex]=
+	SUM(selected portfolio switch[OldAge,Sex,Portfolio!] * interaction adjusted portfolio effectiveness\
+		[OldAge,Sex,Portfolio!])
+	~	dmnl
+	~		|
+
+interaction adjusted portfolio effectiveness[OldAge,Sex,Portfolio]=
+	MIN(1, MAX(0,
+	  (portfolio effectiveness after common participation[OldAge,Sex,Portfolio]
+	   + IF THEN ELSE(portfolio health interaction mechanism selector = 1,
+	       portfolio extra health interaction effect[OldAge,Sex,Portfolio], 0))
+	  * portfolio effect interaction multiplier[OldAge,Sex,Portfolio]
+	))
+	~	dmnl
+	~		|
+
+selected portfolio cost per participant[OldAge,Sex]=
+	SUM(selected portfolio switch[OldAge,Sex,Portfolio!] * portfolio annual cost per participant\
+		[OldAge,Sex,Portfolio!])
+	~	dollar/(person*Year)
+	~		|
+
+applied intervention cost per participant[OldAge,Sex]=
+	IF THEN ELSE(portfolio structure selector = 0, intervention cost per participant[OldAge\
+		,Sex], selected portfolio cost per participant[OldAge,Sex])
+	~	dollar/(person*Year)
+	~		|
+
+selected portfolio count[OldAge,Sex]=
+	SUM(selected portfolio switch[OldAge,Sex,Portfolio!])
+	~	dmnl
+	~		|
+
+budget feasible prevention coverage[OldAge,Sex]=
+	MIN(
+	  effective prevention coverage[OldAge,Sex],
+	  budget coverage capacity[OldAge,Sex]
+	)
+	~	dmnl
+	~		|
+
+selected eligible population[OldAge,Sex]=
+	SUM(eligible portfolio population[OldAge,Sex,Portfolio!])
+	~	person
+	~		|
+
+applied intervention effectiveness[OldAge,Sex]=
+	IF THEN ELSE(
+	    portfolio structure selector = 0,
+	    realized intervention effectiveness[OldAge,Sex],
+	    selected portfolio effectiveness[OldAge,Sex])
+	~	dmnl
+	~		|
+
+portfolio programme membership[Portfolio,Programme]
+	~	dmnl
+	~		|
+
+portfolio structure selector=
+	1
+	~	dmnl
+	~		|
+
+portfolio budget constraint selector=
+	1
+	~	dmnl
+	~		|
+
+Programme:
+	C01, C02, C03, C04
+	~	
+	~		|
+
+programme annual cost per participant[OldAge,Sex,Programme]
+	~	dollar/(person*Year)
+	~		|
+
+programme realized effectiveness[OldAge,Sex,Programme]
+	~	dmnl
+	~		|
+
+Portfolio:
+	P C01,P C02,P C03,P C04,P C01 C02,P C01 C03,P C01 C04,P C02 C03,P C02 C04,P C03 C04,\
+		P C01 C02 C03,P C01 C02 C04,P C01 C03 C04,P C02 C03 C04
+	~	
+	~		|
+
+eligible portfolio population[OldAge,Sex,Portfolio]=
+	population[OldAge,Sex] * portfolio eligibility fraction[OldAge,Sex,Portfolio] * selected portfolio switch\
+		[OldAge,Sex,Portfolio]
+	~	person
+	~		|
+
+portfolio eligibility fraction[OldAge,Sex,Portfolio]
+	~	dmnl
+	~		|
+
+selected portfolio switch[OldAge,Sex,Portfolio]=
+	PROD(1-ABS(portfolio programme membership[Portfolio,Programme!]
+	    - joint search programme selection[OldAge,Programme!]))
+	~	dmnl
+	~		|
+
+active prevention coverage[OldAge,Sex]= INTEG (
+	IF THEN ELSE(coverage pathway selector = 2, coverage expansion[OldAge,Sex] + policy seed coverage increment\
+		[OldAge,Sex] - coverage attrition[OldAge,Sex], 0),
+		0)
+	~	dmnl
+	~		|
+
+coverage pathway selector=
+	2
+	~	dmnl
+	~		|
+
+effective prevention coverage[OldAge,Sex]=
+	IF THEN ELSE(Time < policy implementation start year, 0, MIN(coverage ceiling[OldAge\
+		,Sex], MAX(0, IF THEN ELSE(coverage pathway selector = 1, external prevention coverage\
+		[OldAge,Sex], active prevention coverage[OldAge,Sex]))))
+	~	dmnl
+	~		|
+
+within observed effect window[OldAge,Sex]= INTEG (
+	cycle initiators[OldAge,Sex]
+	  - effect window expiry[OldAge,Sex],
+		0)
+	~	person
+	~		|
+
+effect window expiry[OldAge,Sex]= DELAY FIXED (
+	  cycle initiators[OldAge,Sex],
+	  effect window duration,
+	  0)
+	~	person/Year
+	~		|
+
+cycle initiation share[OldAge,Sex]=
+	IF THEN ELSE(
+	  Time >= policy implementation start year
+	  :AND:
+	  Time < policy implementation start year + TIME STEP,
+	  initial coverage target[OldAge,Sex] / TIME STEP,
+	  0)
+	~	dmnl/Year
+	~		|
+
+cycle initiators[OldAge,Sex]=
+	eligible population[OldAge,Sex]
+	* cycle initiation share[OldAge,Sex]
+	~	person/Year
+	~		|
+
+observed effect coverage[OldAge,Sex]=
+	within observed effect window[OldAge,Sex]
+	/ eligible population[OldAge,Sex]
+	~	dmnl
+	~		~	:SUPPLEMENTARY 
+	|
+
+effect window duration=
+	1
+	~	Year
+	~		|
+
+policy seeding start year=
+	2024
+	~	Year
+	~		|
+
+adjusted nonfatal fall rate[OldAge,Sex,CareSetting]=
+	baseline nonfatal fall rate[OldAge,Sex,CareSetting] * (1 - population prevention reach\
+		[OldAge,Sex] * applied intervention effectiveness[OldAge,Sex])
+	~	case/person/Year
+	~		|
+
+initial coverage target[OldAge,Sex]
+	~	dmnl
+	~		|
+
+policy implementation start year=
+	2025
+	~	Year
+	~		|
+
+policy seeding duration=
+	1
+	~	Year
+	~		|
+
+annual public payer programme expenditure by group[OldAge,Sex]=
+	annual intervention expenditure by group[OldAge,Sex]
+	* public payer programme financing share
+	~	dollar/Year
+	~		|
+
+annual intervention expenditure=
+	SUM(
+	  annual intervention expenditure by group[OldAge!,Sex!]
+	)
+	~	dollar/Year
+	~		|
+
+coverage adjustment time[OldAge,Sex]
+	~	Year
+	~		|
+
+health response weight[OldAge,Sex]
+	~	dmnl
+	~		|
+
+coverage ceiling[OldAge,Sex]
+	~	dmnl
+	~		|
+
+annual baseline public payer nonfatal medical cost by group[OldAge,Sex]=
+	SUM(
+	  baseline nonfatal medical cost by group[OldAge,Sex,CareSetting!]
+	)
+	*
+	public payer share
+	~	dollar/Year
+	~		|
+
+baseline implementation willingness[OldAge,Sex]=
+	IF THEN ELSE(
+	    coverage ceiling[OldAge,Sex] > 0,
+	    MIN(
+	        1,
+	        MAX(
+	            0,
+	            initial coverage target[OldAge,Sex]
+	            /
+	            coverage ceiling[OldAge,Sex]
+	        )
+	    ),
+	    0
+	)
+	~	dmnl
+	~		|
+
+baseline nonfatal fall cases by group[OldAge,Sex]=
+	SUM(
+	  baseline nonfatal fall cases[OldAge,Sex,CareSetting!]
+	)
+	~	case/Year
+	~		|
+
+annual public payer medical cost avoided by prevention by group[OldAge,Sex]=
+	annual nonfatal medical cost avoided by prevention by group[OldAge,Sex]
+	* public payer share
+	~	dollar/Year
+	~		|
+
+fiscal performance signal[OldAge,Sex]=
+	    SMOOTH3(
+	      (
+	        annual public payer medical cost avoided by prevention by group[OldAge,Sex]
+	        -
+	        annual public payer programme expenditure by group[OldAge,Sex]
+	      )
+	      /
+	      MAX(
+	        1,
+	        annual baseline public payer nonfatal medical cost by group[OldAge,Sex]
+	      ),
+	      fiscal evaluation delay[OldAge,Sex]
+	    )
+	~	dmnl
+	~		|
+
+fiscal response weight[OldAge,Sex]
+	~	dmnl
+	~		|
+
+desired prevention coverage[OldAge,Sex]=
+	coverage ceiling[OldAge,Sex]
+	*
+	programme implementation willingness[OldAge,Sex]
+	~	dmnl
+	~		|
+
+fiscal evaluation delay[OldAge,Sex]
+	~	Year
+	~		|
+
+programme implementation willingness[OldAge,Sex]=
+	MIN(
+	  1,
+	  MAX(
+	    0,
+	    baseline implementation willingness[OldAge,Sex]
+	    *
+	    (
+	      1
+	      + health response weight[OldAge,Sex]
+	        * health performance signal[OldAge,Sex]
+	      + fiscal response weight[OldAge,Sex]
+	        * fiscal performance signal[OldAge,Sex]
+	    )
+	  )
+	)
+	~	dmnl
+	~		|
+
+avoided nonfatal fall cases by group[OldAge,Sex]=
+	baseline nonfatal fall cases by group[OldAge,Sex]
+	-
+	SUM(
+	  nonfatal fall cases[OldAge,Sex,CareSetting!]
+	)
+	~	case/Year
+	~		|
+
+health performance signal[OldAge,Sex]=
+	SMOOTH3(
+	  avoided nonfatal fall cases by group[OldAge,Sex]
+	  /
+	  MAX(
+	    1,
+	    baseline nonfatal fall cases by group[OldAge,Sex]
+	  ),
+	  health evaluation delay[OldAge,Sex]
+	)
+	~	dmnl
+	~		|
+
+health evaluation delay[OldAge,Sex]
+	~	Year
+	~		|
+
+coverage expansion[OldAge,Sex]=
+	IF THEN ELSE(
+	  Time < policy implementation start year,
+	  0,
+	  MAX(
+	    0,
+	    budget constrained desired prevention coverage[OldAge,Sex]
+	    - active prevention coverage[OldAge,Sex]
+	  )
+	  / coverage adjustment time[OldAge,Sex]
+	)
+	~	dmnl/Year
+	~		|
+
+coverage attrition[OldAge,Sex]=
+	IF THEN ELSE(
+	  Time < policy implementation start year,
+	  0,
+	  MAX(
+	    0,
+	    active prevention coverage[OldAge,Sex]
+	    - budget constrained desired prevention coverage[OldAge,Sex]
+	  )
+	  / coverage adjustment time[OldAge,Sex]
+	)
+	~	dmnl/Year
+	~		|
+
+policy seed coverage increment[OldAge,Sex]=
+	IF THEN ELSE(
+	    Time >= policy seeding start year
+	    :AND:
+	    Time < policy implementation start year,
+	    initial coverage target[OldAge,Sex]
+	    /
+	    policy seeding duration,
+	    0
+	)
+	~	dmnl/Year
+	~		|
+
+intervention cost per participant[OldAge,Sex]
+	~	dollar/(person*Year)
+	~		|
+
+baseline nonfatal medical cost by group[OldAge,Sex,CareSetting]=
+	baseline nonfatal fall cases[OldAge,Sex,CareSetting]
+	*
+	average nonfatal medical cost[OldAge,Sex,CareSetting]
+	~	dollar/Year
+	~		|
+
+annual net direct medical cost saving=
+	annual nonfatal medical cost avoided by prevention
+	-
+	annual intervention expenditure
+	~	dollar/Year
+	~		|
+
+annual net direct medical cost saving accumulation=
+	annual net direct medical cost saving
+	~	dollar/Year
+	~		|
+
+annual net public payer budget saving=
+	annual public payer medical cost avoided by prevention
+	-
+	public payer programme expenditure
+	~	dollar/Year
+	~		|
+
+cumulative intervention expenditure= INTEG (
+	annual intervention expenditure accumulation,
+		0)
+	~	dollar
+	~		~	:SUPPLEMENTARY 
+	|
+
+cumulative net direct medical cost saving= INTEG (
+	annual net direct medical cost saving accumulation,
+		0)
+	~	dollar
+	~		~	:SUPPLEMENTARY 
+	|
+
+cumulative net public payer budget saving= INTEG (
+	annual net public payer budget saving accumulation,
+		0)
+	~	dollar
+	~		~	:SUPPLEMENTARY 
+	|
+
+cumulative nonfatal fall cases avoided by prevention= INTEG (
+	annual avoided nonfatal fall case accumulation,
+		0)
+	~	case
+	~		~	:SUPPLEMENTARY 
+	|
+
+annual avoided nonfatal fall case accumulation=
+	avoided nonfatal fall cases
+	~	case/Year
+	~		|
+
+annual baseline nonfatal fall medical cost=
+	SUM(
+	baseline nonfatal medical cost by group[OldAge!,Sex!,CareSetting!]
+	)
+	~	dollar/Year
+	~		|
+
+public payer programme expenditure=
+	annual intervention expenditure
+	*
+	public payer programme financing share
+	~	dollar/Year
+	~		|
+
+public payer programme financing share
+	~	dmnl
+	~		|
+
+annual intervention expenditure accumulation=
+	annual intervention expenditure
+	~	dollar/Year
+	~		|
+
+baseline nonfatal fall cases[OldAge,Sex,CareSetting]=
+	population[OldAge,Sex]
+	*
+	baseline nonfatal fall rate[OldAge,Sex,CareSetting]
+	~	case/Year
+	~		|
+
+realized intervention effectiveness[OldAge,Sex]
+	~	dmnl
+	~		|
+
+annual public payer medical cost avoided by prevention=
+	annual nonfatal medical cost avoided by prevention
+	*
+	public payer share
+	~	dollar/Year
+	~		|
+
+external prevention coverage[OldAge,Sex]
+	~	dmnl
+	~		|
+
+eligible population[OldAge,Sex]=
+	population[OldAge,Sex]
+	~	person
+	~		|
+
+annual net public payer budget saving accumulation=
+	annual net public payer budget saving
+	~	dollar/Year
+	~		|
+
+annual nonfatal medical cost avoided by prevention=
+	annual baseline nonfatal fall medical cost
+	-
+	annual nonfatal fall medical cost
+	~	dollar/Year
+	~		|
+
+avoided nonfatal fall cases=
+	SUM(
+	baseline nonfatal fall cases[OldAge!,Sex!,CareSetting!]
+	-
+	nonfatal fall cases[OldAge!,Sex!,CareSetting!]
+	)
+	~	case/Year
+	~		|
+
+average nonfatal medical cost[OldAge,Sex,CareSetting]
+	~	dollar/case
+	~		|
+
+annual fall cost accumulation=
+	annual total fall medical cost
+	~	dollar/Year
+	~		|
+
+annual fatal fall medical cost=
+	SUM(fatal medical cost by group[OldAge!,Sex!])
+	~	dollar/Year
+	~		|
+
+annual medicaid nonfatal fall medical cost=
+	annual nonfatal fall medical cost * medicaid payer share
+	~	dollar/Year
+	~		|
+
+cumulative fall medical cost= INTEG (
+	annual fall cost accumulation,
+		0)
+	~	dollar
+	~		~	:SUPPLEMENTARY 
+	|
+
+aging duration=
+	5
+	~	Year
+	~		|
+
+annual public payer cost accumulation=
+	annual public payer nonfatal fall medical cost
+	~	dollar/Year
+	~		|
+
+aging out[AgeTransitionClosed, Sex]=
+	population[AgeTransitionClosed, Sex] /aging duration ~~|
+aging out[OldAgeTransition, Sex]=
+	population[OldAgeTransition, Sex]
+	  * age transition rate[OldAgeTransition, Sex] ~~|
+aging out[A85P,Sex]=
+	0
+	~	person/Year
+	~		|
+
+fatal medical cost by group[OldAge,Sex]=
+	fatal fall deaths[OldAge,Sex]
+	*
+	average fatal medical cost[OldAge,Sex]
+	~	dollar/Year
+	~		|
+
+average fatal medical cost[OldAge,Sex]
+	~	dollar/case
+	~		|
+
+public payer share=
+	medicaid payer share+medicare payer share
+	~	dmnl
+	~		|
+
+medicaid payer share
+	~	dmnl
+	~		|
+
+medicare payer share
+	~	dmnl
+	~		|
+
+annual medicare nonfatal fall medical cost=
+	annual nonfatal fall medical cost * medicare payer share
+	~	dollar/Year
+	~		|
+
+annual nonfatal fall medical cost=
+	SUM(nonfatal medical cost by group[OldAge!,Sex!,CareSetting!])
+	~	dollar/Year
+	~		|
+
+cumulative public payer nonfatal fall medical cost= INTEG (
+	annual public payer cost accumulation,
+		0)
+	~	dollar
+	~		~	:SUPPLEMENTARY 
+	|
+
+annual public payer nonfatal fall medical cost=
+	annual medicare nonfatal fall medical cost + annual medicaid nonfatal fall medical cost
+	~	dollar/Year
+	~		|
+
+annual total fall medical cost=
+	annual nonfatal fall medical cost
+	+
+	annual fatal fall medical cost
+	~	dollar/Year
+	~		|
+
+nonfatal medical cost by group[OldAge,Sex,CareSetting]=
+	nonfatal fall cases[OldAge,Sex,CareSetting]
+	*
+	average nonfatal medical cost[OldAge,Sex,CareSetting]
+	~	dollar/Year
+	~		|
+
+CareSetting:
+	Hospitalized, ED TR
+	~	
+	~		|
+
+fatal fall deaths[OldAge,Sex]=
+	population[OldAge,Sex]
+	  * fatal fall rate[OldAge,Sex]
+	~	case/Year
+	~		|
+
+fatal fall rate[OldAge,Sex]
+	~	case/person/Year
+	~		|
+
+baseline nonfatal fall rate[OldAge,Sex,CareSetting]
+	~	case/person/Year
+	~		|
+
+nonfatal fall cases[OldAge,Sex,CareSetting]=
+	population[OldAge,Sex]
+	  * adjusted nonfatal fall rate[OldAge,Sex,CareSetting]
+	~	case/Year
+	~		|
+
+age transition rate[OldAgeTransition, Sex]
+	~	1/Year
+	~		|
+
+aging in[A0 4,Sex]=
+	0 ~~|
+aging in[AgeReceiving,Sex]=
+	aging out[PreviousAge,Sex]
+	~	person/Year
+	~		|
+
+AgeTransitionClosed:
+	A0 4, A5 9, A10 14, A15 19, A20 24, A25 29,
+	A30 34, A35 39, A40 44, A45 49, A50 54, A55 59
+	~	
+	~		|
+
+OldAgeTransition:
+	A60 64, A65 69, A70 74, A75 79, A80 84
+	~	
+	~		|
+
+births[Age,Sex]
+	~	person/Year
+	~		|
+
+all cause deaths[Age,Sex]=
+	population[Age,Sex]
+	*
+	all cause mortality rate[Age,Sex]
+	~	person/Year
+	~		|
+
+all cause mortality rate[Age,Sex]
+	~	1/Year
+	~		|
+
+net international migration[Age,Sex]
+	~	person/Year
+	~		|
+
+initial population[Age,Sex]
+	~	person
+	~		|
+
+Age:
+	A0 4, A5 9, A10 14, A15 19, A20 24, A25 29,
+	A30 34, A35 39, A40 44, A45 49, A50 54, A55 59,
+	A60 64, A65 69, A70 74, A75 79, A80 84, A85P
+	~	
+	~		|
+
+OldAge:
+	A65 69, A70 74, A75 79, A80 84, A85P
+	~	
+	~		|
+
+AgeReceiving:
+	A5 9, A10 14, A15 19, A20 24, A25 29, A30 34,
+	A35 39, A40 44, A45 49, A50 54, A55 59, A60 64,
+	A65 69, A70 74, A75 79, A80 84, A85P
+	~	
+	~		|
+
+PreviousAge:
+	A0 4, A5 9, A10 14, A15 19, A20 24, A25 29,
+	A30 34, A35 39, A40 44, A45 49, A50 54, A55 59,
+	A60 64, A65 69, A70 74, A75 79, A80 84
+	-> AgeReceiving
+	~	
+	~		|
+
+Sex:
+	Male, Female
+	~	
+	~		|
+
+********************************************************
+	.Control
+********************************************************~
+		Simulation Control Parameters
+	|
+
+portfolio realised participation fraction[OldAge,Sex,Portfolio,Programme]=
+	IF THEN ELSE(
+	  portfolio adherence mechanism selector = 0,
+	  portfolio programme participation fraction[OldAge,Sex,Portfolio,Programme],
+	  portfolio programme participation fraction[OldAge,Sex,Portfolio,Programme]
+	  * portfolio burden capacity factor[OldAge,Sex,Portfolio]
+	  * EXP(
+	      -programme additional burden coefficient[Programme]
+	      * portfolio burden overload ratio[OldAge,Sex,Portfolio]
+	    )
+	)
+	~	dmnl
+	~		|
+
+population[Age,Sex]= INTEG (
+	aging in[Age,Sex]
+	+ births[Age,Sex]
+	+ net international migration[Age,Sex]
+	- aging out[Age,Sex]
+	- all cause deaths[Age,Sex],
+		initial population[Age,Sex])
+	~	person
+	~		|
+
+FINAL TIME  = 2045
+	~	Year
+	~	The final time for the simulation.
+	|
+
+INITIAL TIME  = 2015
+	~	Year
+	~	The initial time for the simulation.
+	|
+
+SAVEPER  = 0.25
+	~	Year [0,?]
+	~	The frequency with which output is stored.
+	|
+
+TIME STEP  = 0.25
+	~	Year [0,?]
+	~	The time step for the simulation.
+	|
+
+\\\---/// Sketch information - do not modify anything except names
+V300  Do not put anything below this section - it will be ignored
+*View 1
+$192-192-192,0,Times New Roman|18||0-0-0|0-0-0|0-0-255|-1--1--1|-1--1--1|96,96,37,0
+10,1,population,5889,1086,57,37,3,131,0,0,0,0,0,0
+12,2,48,5601,1076,10,8,0,3,0,0,-1,0,0,0
+1,3,5,1,4,0,0,22,0,0,0,-1--1--1,,1|(5776,1072)|
+1,4,5,2,100,0,0,22,0,0,0,-1--1--1,,1|(5660,1072)|
+11,5,48,5715,1072,6,8,34,3,0,0,1,0,0,0
+10,6,net international migration,5715,1107,83,27,40,3,0,0,-1,0,0,0
+12,7,48,6214,1079,10,8,0,3,0,0,-1,0,0,0
+1,8,10,7,4,0,0,22,0,0,0,-1--1--1,,1|(6131,1080)|
+1,9,10,1,100,0,0,22,0,0,0,-1--1--1,,1|(5996,1080)|
+11,10,48,6053,1080,6,8,34,3,0,0,1,0,0,0
+10,11,all cause deaths,6053,1115,44,27,40,3,0,0,-1,0,0,0
+12,12,48,5916,1305,10,8,0,3,0,0,-1,0,0,0
+1,13,15,12,4,0,0,22,0,0,0,-1--1--1,,1|(5912,1256)|
+1,14,15,1,100,0,0,22,0,0,0,-1--1--1,,1|(5912,1163)|
+11,15,48,5912,1209,8,6,33,3,0,0,4,0,0,0
+10,16,aging out,5982,1209,62,26,40,131,0,0,-1,0,0,0
+12,17,48,5885,897,10,8,0,3,0,0,-1,0,0,0
+1,18,20,1,4,0,0,22,0,0,0,-1--1--1,,1|(5889,1011)|
+1,19,20,17,100,0,0,22,0,0,0,-1--1--1,,1|(5889,933)|
+11,20,48,5889,967,8,6,33,3,0,0,4,0,0,0
+10,21,aging in,5954,967,57,23,40,131,0,0,-1,0,0,0
+12,22,48,5866,1306,10,8,0,3,0,0,-1,0,0,0
+1,23,25,1,4,0,0,22,0,0,0,-1--1--1,,1|(5858,1160)|
+1,24,25,22,100,0,0,22,0,0,0,-1--1--1,,1|(5858,1256)|
+11,25,48,5858,1206,6,8,34,3,0,0,1,0,0,0
+10,26,births,5858,1229,29,15,40,3,0,0,-1,0,0,0
+10,27,initial population,5952,891,54,27,8,3,0,0,-1,0,0,0
+10,28,all cause mortality rate,6257,1166,69,27,8,3,0,0,0,0,0,0
+1,29,1,11,1,0,0,0,0,64,0,-1--1--1,,1|(5988,1032)|
+1,30,28,11,1,0,0,0,0,64,0,-1--1--1,,1|(6183,1129)|
+1,31,1,16,1,0,0,0,0,64,0,-1--1--1,,1|(5924,1118)|
+1,32,16,21,1,0,0,0,0,64,0,-1--1--1,,1|(6112,992)|
+10,33,age transition rate,6146,1259,68,27,8,3,0,0,-1,0,0,0
+1,34,33,16,1,0,0,0,0,64,0,-1--1--1,,1|(6050,1258)|
+10,35,baseline nonfatal fall rate,5752,704,86,27,8,3,0,0,0,0,0,0
+10,36,adjusted nonfatal fall rate,5604,810,87,27,8,3,0,0,0,0,0,0
+10,37,nonfatal fall cases,5618,931,61,27,8,3,0,0,0,0,0,0
+10,38,fatal fall rate,5737,1241,65,13,8,3,0,0,0,0,0,0
+10,39,fatal fall deaths,5697,1173,43,27,8,3,0,0,0,0,0,0
+1,40,35,36,1,0,0,0,0,64,0,-1--1--1,,1|(5665,749)|
+1,41,36,37,1,0,0,0,0,64,0,-1--1--1,,1|(5618,855)|
+1,42,1,37,1,0,0,0,0,64,0,-1--1--1,,1|(5721,1008)|
+1,43,38,39,1,0,0,0,0,64,0,-1--1--1,,1|(5713,1208)|
+1,44,1,39,1,0,0,0,0,64,0,-1--1--1,,1|(5817,1125)|
+10,45,aging duration,6022,1329,72,13,8,3,0,0,0,0,0,0
+1,46,45,16,1,0,0,0,0,64,0,-1--1--1,,1|(5990,1267)|
+10,47,nonfatal medical cost by group,5513,1019,84,27,8,3,0,0,0,0,0,0
+1,48,37,47,1,0,0,0,0,64,0,-1--1--1,,1|(5567,968)|
+10,49,average nonfatal medical cost,5476,668,84,27,8,3,0,0,0,0,0,0
+1,50,49,47,1,0,0,0,0,64,0,-1--1--1,,1|(5518,864)|
+10,51,average fatal medical cost,5756,1321,66,27,8,3,0,0,0,0,0,0
+10,52,fatal medical cost by group,5561,1198,89,27,8,3,0,0,0,0,0,0
+1,53,51,52,1,0,0,0,0,64,0,-1--1--1,,1|(5632,1285)|
+1,54,39,52,1,0,0,0,0,64,0,-1--1--1,,1|(5631,1148)|
+10,55,annual nonfatal fall medical cost,5398,1163,98,27,8,3,0,0,0,0,0,0
+10,56,annual fatal fall medical cost,5505,1338,79,27,8,3,0,0,0,0,0,0
+10,57,annual total fall medical cost,5378,1271,79,27,8,3,0,0,0,0,0,0
+1,58,56,57,1,0,0,0,0,64,0,-1--1--1,,1|(5476,1267)|
+1,59,55,57,1,0,0,0,0,64,0,-1--1--1,,1|(5381,1207)|
+1,60,52,56,1,0,0,0,0,64,0,-1--1--1,,1|(5571,1270)|
+1,61,47,55,1,0,0,0,0,64,0,-1--1--1,,1|(5518,1082)|
+10,62,cumulative fall medical cost,5656,1407,85,48,3,131,0,0,0,0,0,0
+12,63,48,5347,1388,10,8,0,3,0,0,-1,0,0,0
+1,64,66,62,4,0,0,22,0,0,0,-1--1--1,,1|(5508,1388)|
+1,65,66,63,100,0,0,22,0,0,0,-1--1--1,,1|(5395,1388)|
+11,66,48,5439,1388,6,8,34,3,0,0,1,0,0,0
+10,67,annual fall cost accumulation,5439,1434,81,38,40,131,0,0,-1,0,0,0
+1,68,57,67,1,0,0,0,0,64,0,-1--1--1,,1|(5399,1381)|
+1,69,27,1,1,0,0,0,0,64,1,-1--1--1,,1|(5904,960)|
+10,70,medicare payer share,4995,1177,78,27,8,3,0,0,0,0,0,0
+10,71,medicaid payer share,5175,1164,78,27,8,131,0,0,0,0,0,0
+10,72,public payer share,5102,1079,63,27,8,3,0,0,0,0,0,0
+10,73,annual medicare nonfatal fall medical cost,4974,1272,88,42,8,131,0,0,0,0,0,0
+10,74,annual medicaid nonfatal fall medical cost,5182,1280,98,44,8,131,0,0,0,0,0,0
+10,75,annual public payer nonfatal fall medical cost,5164,1406,104,40,8,3,0,0,0,0,0,0
+1,76,70,73,1,0,0,0,0,64,0,-1--1--1,,1|(4984,1215)|
+1,77,71,74,1,0,0,0,0,64,0,-1--1--1,,1|(5180,1204)|
+1,78,73,75,1,0,0,0,0,64,0,-1--1--1,,1|(5020,1352)|
+1,79,74,75,1,0,0,0,0,64,0,-1--1--1,,1|(5200,1329)|
+1,80,71,72,1,0,0,0,0,64,0,-1--1--1,,1|(5158,1112)|
+1,81,70,72,1,0,0,0,0,64,0,-1--1--1,,1|(5025,1130)|
+10,82,cumulative public payer nonfatal fall medical cost,5327,1516,126,46,3,131,0,0,0,0,0,0
+12,83,48,4986,1508,10,8,0,3,0,0,-1,0,0,0
+1,84,86,82,4,0,0,22,0,0,0,-1--1--1,,1|(5149,1507)|
+1,85,86,83,100,0,0,22,0,0,0,-1--1--1,,1|(5040,1507)|
+11,86,48,5091,1507,6,8,34,3,0,0,1,0,0,0
+10,87,annual public payer cost accumulation,5091,1564,108,49,40,131,0,0,-1,0,0,0
+1,88,75,87,1,0,0,0,0,64,0,-1--1--1,,1|(5115,1415)|
+1,89,55,74,1,0,0,0,0,64,0,-1--1--1,,1|(5298,1209)|
+10,90,external prevention coverage,4227,1192,98,27,8,131,0,0,0,0,0,0
+10,91,realized intervention effectiveness,3726,2297,104,27,8,131,0,0,0,0,0,0
+10,92,intervention cost per participant,4122,2413,85,27,8,3,0,0,0,0,0,0
+10,93,public payer programme financing share,4549,920,94,45,8,131,0,0,0,0,0,0
+10,94,eligible population,5805,940,54,27,8,3,0,0,0,0,0,0
+10,95,annual intervention expenditure,5903,645,130,31,8,131,0,0,0,0,0,0
+10,96,public payer programme expenditure,4331,911,63,40,8,131,0,0,0,0,0,0
+10,97,baseline nonfatal fall cases,4918,537,86,27,8,3,0,0,0,0,0,0
+10,98,baseline nonfatal medical cost by group,5183,570,111,27,8,3,0,0,0,0,0,0
+10,99,annual baseline nonfatal fall medical cost,5350,386,104,40,8,131,0,0,0,0,0,0
+10,100,avoided nonfatal fall cases,4925,432,85,27,8,3,0,0,0,0,0,0
+10,101,annual nonfatal medical cost avoided by prevention,5431,514,121,40,8,131,0,0,0,0,0,0
+10,102,annual public payer medical cost avoided by prevention,5334,896,113,48,8,131,0,0,0,0,0,0
+10,103,annual net direct medical cost saving,5645,568,98,27,8,3,0,0,0,0,0,0
+10,104,annual net public payer budget saving,4367,781,108,38,8,131,0,0,0,0,0,0
+1,105,49,98,1,0,0,0,0,64,0,-1--1--1,,1|(5357,597)|
+1,106,97,98,1,0,0,0,0,64,0,-1--1--1,,1|(5038,568)|
+1,107,98,99,1,0,0,0,0,64,0,-1--1--1,,1|(5237,470)|
+1,108,97,100,1,0,0,0,0,64,0,-1--1--1,,1|(4936,514)|
+1,109,99,101,1,0,0,0,0,64,0,-1--1--1,,1|(5328,445)|
+1,110,72,102,1,0,0,0,0,64,0,-1--1--1,,1|(5227,995)|
+1,111,95,103,1,0,0,0,0,64,0,-1--1--1,,1|(5811,569)|
+1,112,101,103,1,0,0,0,0,64,0,-1--1--1,,1|(5516,491)|
+1,113,96,104,1,0,0,0,0,64,0,-1--1--1,,1|(4338,853)|
+1,114,1,94,1,0,0,0,0,64,0,-1--1--1,,1|(5811,965)|
+1,115,93,96,1,0,0,0,0,64,0,-1--1--1,,1|(4434,932)|
+10,116,population,5132,448,68,30,8,130,0,3,-1,0,0,0,128-128-128,0-0-0,|14||128-128-128
+1,117,116,97,1,0,0,0,0,64,0,-1--1--1,,1|(5073,500)|
+10,118,baseline nonfatal fall rate,4681,384,93,44,8,130,0,3,-1,0,0,0,128-128-128,0-0-0,|14||128-128-128
+1,119,118,97,1,0,0,0,0,64,0,-1--1--1,,1|(4828,442)|
+10,120,annual nonfatal fall medical cost,5516,311,93,44,8,130,0,3,-1,0,0,0,128-128-128,0-0-0,|14||128-128-128
+1,121,120,101,1,0,0,0,0,64,0,-1--1--1,,1|(5448,440)|
+10,122,nonfatal fall cases,5126,369,76,29,8,130,0,3,-1,0,0,0,128-128-128,0-0-0,|14||128-128-128
+1,123,122,100,1,0,0,0,0,64,0,-1--1--1,,1|(5049,416)|
+10,124,annual intervention expenditure,4218,710,99,47,8,130,0,3,-1,0,0,0,128-128-128,0-0-0,|14||128-128-128
+1,125,124,96,1,0,0,0,0,64,0,-1--1--1,,1|(4216,827)|
+10,126,annual nonfatal fall medical cost,4961,1441,93,49,8,130,0,3,-1,0,0,0,128-128-128,0-0-0,|14||128-128-128
+1,127,126,73,1,0,0,0,0,64,0,-1--1--1,,1|(4942,1358)|
+10,128,cumulative nonfatal fall cases avoided by prevention,5116,265,118,50,3,131,0,0,0,0,0,0
+10,129,cumulative intervention expenditure,6266,730,124,38,3,131,0,0,0,0,0,0
+10,130,cumulative net direct medical cost saving,5940,397,115,45,3,131,0,0,0,0,0,0
+10,131,cumulative net public payer budget saving,4657,592,109,52,3,131,0,0,0,0,0,0
+12,132,48,4764,265,10,8,0,3,0,0,-1,0,0,0
+1,133,135,128,4,0,0,22,0,0,0,-1--1--1,,1|(4945,261)|
+1,134,135,132,100,0,0,22,0,0,0,-1--1--1,,1|(4827,261)|
+11,135,48,4887,261,6,8,34,3,0,0,1,0,0,0
+10,136,annual avoided nonfatal fall case accumulation,4887,309,86,40,40,3,0,0,-1,0,0,0
+12,137,48,5894,739,10,8,0,3,0,0,-1,0,0,0
+1,138,140,129,4,0,0,22,0,0,0,-1--1--1,,1|(6086,734)|
+1,139,140,137,100,0,0,22,0,0,0,-1--1--1,,1|(5961,734)|
+11,140,48,6024,734,6,8,34,3,0,0,1,0,0,0
+10,141,annual intervention expenditure accumulation,6024,784,108,42,40,131,0,0,-1,0,0,0
+12,142,48,5547,397,10,8,0,3,0,0,-1,0,0,0
+1,143,145,130,4,0,0,22,0,0,0,-1--1--1,,1|(5755,396)|
+1,144,145,142,100,0,0,22,0,0,0,-1--1--1,,1|(5615,396)|
+11,145,48,5679,396,6,8,34,3,0,0,1,0,0,0
+10,146,annual net direct medical cost saving accumulation,5679,444,98,40,40,131,0,0,-1,0,0,0
+12,147,48,4259,570,10,8,0,3,0,0,-1,0,0,0
+1,148,150,131,4,0,0,22,0,0,0,-1--1--1,,1|(4475,569)|
+1,149,150,147,100,0,0,22,0,0,0,-1--1--1,,1|(4330,569)|
+11,150,48,4397,569,6,8,34,3,0,0,1,0,0,0
+10,151,annual net public payer budget saving accumulation,4397,617,118,40,40,131,0,0,-1,0,0,0
+1,152,100,136,1,0,0,0,0,64,0,-1--1--1,,1|(4919,396)|
+1,153,95,141,1,0,0,0,0,64,0,-1--1--1,,1|(6000,694)|
+1,154,103,146,1,0,0,0,0,64,0,-1--1--1,,1|(5647,548)|
+1,155,104,151,1,0,0,0,0,64,0,-1--1--1,,1|(4349,701)|
+10,156,active prevention coverage,4422,1449,87,45,3,131,0,0,0,0,0,0
+12,157,48,4082,1464,10,8,0,3,0,0,-1,0,0,0
+1,158,160,156,4,0,0,22,0,0,0,-1--1--1,,1|(4277,1460)|
+1,159,160,157,100,0,0,22,0,0,0,-1--1--1,,1|(4150,1460)|
+11,160,48,4214,1460,6,8,34,3,0,0,1,0,0,0
+10,161,coverage expansion,4214,1495,52,27,40,3,0,0,-1,0,0,0
+12,162,48,4776,1469,10,8,0,3,0,0,-1,0,0,0
+1,163,165,162,4,0,0,22,0,0,0,-1--1--1,,1|(4701,1471)|
+1,164,165,156,100,0,0,22,0,0,0,-1--1--1,,1|(4567,1471)|
+11,165,48,4631,1471,6,8,34,3,0,0,1,0,0,0
+10,166,coverage attrition,4631,1516,114,37,40,131,0,0,-1,0,0,0
+12,167,48,4428,1215,10,8,0,3,0,0,-1,0,0,0
+1,168,170,156,4,0,0,22,0,0,0,-1--1--1,,1|(4419,1361)|
+1,169,170,167,100,0,0,22,0,0,0,-1--1--1,,1|(4419,1265)|
+11,170,48,4419,1313,8,6,33,3,0,0,4,0,0,0
+10,171,policy seed coverage increment,4526,1313,99,27,40,3,0,0,-1,0,0,0
+10,172,coverage ceiling,3958,1380,46,27,8,3,0,0,0,0,0,0
+10,173,baseline implementation willingness,4097,1079,79,40,8,131,0,0,0,0,0,0
+10,174,coverage adjustment time,4370,1742,84,45,8,131,0,0,0,0,0,0
+10,175,desired prevention coverage,4041,1612,107,34,8,131,0,0,0,0,0,0
+1,176,172,175,1,0,0,0,0,64,0,-1--1--1,,1|(3963,1493)|
+1,177,156,161,1,0,0,0,0,64,0,-1--1--1,,1|(4279,1431)|
+1,178,174,161,1,0,0,0,0,64,0,-1--1--1,,1|(4216,1645)|
+1,179,156,166,1,0,0,0,0,64,0,-1--1--1,,1|(4525,1454)|
+10,180,baseline nonfatal fall cases by group,4578,480,105,27,8,3,0,0,0,0,0,0
+1,181,97,180,1,0,0,0,0,64,0,-1--1--1,,1|(4753,467)|
+10,182,avoided nonfatal fall cases by group,4400,343,104,27,8,3,0,0,0,0,0,0
+1,183,180,182,1,0,0,0,0,64,0,-1--1--1,,1|(4523,397)|
+10,184,annual baseline public payer nonfatal medical cost by group,5119,942,116,40,8,3,0,0,0,0,0,0
+1,185,98,184,1,0,0,0,0,64,0,-1--1--1,,1|(5228,784)|
+1,186,72,184,1,0,0,0,0,64,0,-1--1--1,,1|(5127,1020)|
+10,187,annual public payer medical cost avoided by prevention by group,4998,839,126,48,8,131,0,0,0,0,0,0
+10,188,health evaluation delay,4140,401,83,27,8,3,0,0,0,0,0,0
+10,189,fiscal evaluation delay,4697,973,83,27,8,3,0,0,0,0,0,0
+10,190,health performance signal,4207,519,98,27,8,3,0,0,0,0,0,0
+10,191,fiscal performance signal,4704,1073,94,27,8,3,0,0,0,0,0,0
+1,192,182,190,1,0,0,0,0,64,0,-1--1--1,,1|(4250,402)|
+1,193,180,190,1,0,0,0,0,64,0,-1--1--1,,1|(4370,444)|
+1,194,188,190,1,0,0,0,0,64,0,-1--1--1,,1|(4142,468)|
+1,195,184,191,1,0,0,0,0,64,0,-1--1--1,,1|(5012,1058)|
+1,196,187,191,1,0,0,0,0,64,0,-1--1--1,,1|(4983,969)|
+1,197,189,191,1,0,0,0,0,64,0,-1--1--1,,1|(4682,1023)|
+10,198,nonfatal fall cases,4337,221,109,38,8,130,0,3,-1,0,0,0,128-128-128,0-0-0,|14||128-128-128
+1,199,198,182,1,0,0,0,0,64,0,-1--1--1,,1|(4349,294)|
+10,200,health response weight,4071,869,79,27,8,3,0,0,0,0,0,0
+10,201,fiscal response weight,4056,959,74,27,8,3,0,0,0,0,0,0
+10,202,programme implementation willingness,4388,1029,79,40,8,3,0,0,0,0,0,0
+1,203,173,202,1,0,0,0,0,64,0,-1--1--1,,1|(4223,1045)|
+1,204,191,202,1,0,0,0,0,64,0,-1--1--1,,1|(4537,1061)|
+1,205,201,202,1,0,0,0,0,64,0,-1--1--1,,1|(4197,1012)|
+1,206,190,202,1,0,0,0,0,64,0,-1--1--1,,1|(4178,871)|
+1,207,200,202,1,0,0,0,0,64,0,-1--1--1,,1|(4207,970)|
+1,208,202,175,1,0,0,0,0,64,0,-1--1--1,,1|(4048,1286)|
+10,209,effective prevention coverage,4240,1315,107,39,8,131,0,0,0,0,0,0
+1,210,156,209,1,0,0,0,0,64,0,-1--1--1,,1|(4383,1382)|
+1,211,172,209,1,0,0,0,0,64,0,-1--1--1,,1|(4040,1300)|
+10,212,annual public payer medical cost avoided by prevention,4551,709,110,46,8,130,0,3,-1,0,0,0,128-128-128,0-0-0,|14||128-128-128
+1,213,212,104,1,0,0,0,0,64,0,-1--1--1,,1|(4412,696)|
+1,214,174,166,1,0,0,0,0,64,0,-1--1--1,,1|(4583,1666)|
+10,215,annual public payer programme expenditure by group,4705,838,120,40,8,131,0,0,0,0,0,0
+1,216,93,215,1,0,0,0,0,64,0,-1--1--1,,1|(4659,898)|
+1,217,215,191,1,0,0,0,0,64,0,-1--1--1,,1|(4781,906)|
+10,218,policy seeding start year,4752,1245,89,53,8,131,0,0,0,0,0,0
+10,219,policy implementation start year,4390,1638,92,47,8,131,0,0,0,0,0,0
+10,220,initial coverage target,4812,1392,78,27,8,3,0,0,-1,0,0,0
+1,221,220,171,1,0,0,0,0,64,0,-1--1--1,,1|(4726,1331)|
+1,222,218,171,1,0,0,0,0,64,0,-1--1--1,,1|(4632,1253)|
+1,223,90,209,1,0,0,0,0,64,0,-1--1--1,,1|(4194,1241)|
+10,224,public payer share,4867,959,71,42,8,130,0,3,-1,0,0,0,128-128-128,0-0-0,|14||128-128-128
+1,225,224,187,1,0,0,0,0,64,0,-1--1--1,,1|(4933,914)|
+1,226,219,161,1,0,0,0,0,64,0,-1--1--1,,1|(4269,1604)|
+10,227,Time,4655,1398,55,26,8,130,0,3,-1,0,0,0,128-128-128,0-0-0,|14||128-128-128
+1,228,219,166,1,0,0,0,0,64,0,-1--1--1,,1|(4555,1590)|
+1,229,227,166,1,0,0,0,0,64,0,-1--1--1,,1|(4651,1446)|
+1,230,227,171,1,0,0,0,0,64,0,-1--1--1,,1|(4565,1372)|
+10,231,policy implementation start year,4418,1138,101,54,8,130,0,3,-1,0,0,0,128-128-128,0-0-0,|14||128-128-128
+1,232,231,171,1,0,0,0,0,64,0,-1--1--1,,1|(4492,1176)|
+10,233,policy seeding duration,4598,1182,72,27,8,3,0,0,0,0,0,0
+1,234,233,171,1,0,0,0,0,64,0,-1--1--1,,1|(4560,1245)|
+10,235,Time,4129,1415,56,28,8,130,0,3,-1,0,0,0,128-128-128,0-0-0,|14||128-128-128
+1,236,235,209,1,0,0,0,0,64,0,-1--1--1,,1|(4139,1377)|
+1,237,231,209,1,0,0,0,0,64,0,-1--1--1,,1|(4301,1224)|
+1,238,172,173,1,0,0,0,0,64,0,-1--1--1,,1|(3956,1230)|
+10,239,initial coverage target,3967,1014,84,44,8,130,0,3,-1,0,0,0,128-128-128,0-0-0,|14||128-128-128
+1,240,239,173,1,0,0,0,0,64,0,-1--1--1,,1|(4045,1034)|
+10,241,cycle initiation share,4819,1703,75,27,8,3,0,0,0,0,0,0
+10,242,effect window duration,5627,1871,73,27,8,3,0,0,0,0,0,0
+10,243,observed effect coverage,5363,1890,79,27,8,3,0,0,0,0,0,0
+1,244,220,241,1,0,0,0,0,64,0,-1--1--1,,1|(4842,1531)|
+1,245,219,241,1,0,0,0,0,64,0,-1--1--1,,1|(4594,1708)|
+10,246,Time,4806,1872,77,40,8,130,0,3,-1,0,0,0,128-128-128,0-0-0,|18||128-128-128
+1,247,246,241,1,0,0,0,0,64,0,-1--1--1,,1|(4841,1787)|
+10,248,TIME STEP,4677,1820,93,38,8,130,0,3,-1,0,0,0,128-128-128,0-0-0,|18||128-128-128
+1,249,248,241,1,0,0,0,0,64,0,-1--1--1,,1|(4781,1767)|
+10,250,within observed effect window,5318,1719,84,53,3,131,0,0,0,0,0,0
+12,251,48,4979,1730,10,8,0,3,0,0,-1,0,0,0
+1,252,254,250,4,0,0,22,0,0,0,-1--1--1,,1|(5173,1730)|
+1,253,254,251,100,0,0,22,0,0,0,-1--1--1,,1|(5044,1730)|
+11,254,48,5106,1730,6,8,34,3,0,0,1,0,0,0
+10,255,cycle initiators,5106,1770,65,32,40,131,0,0,-1,0,0,0
+12,256,48,5663,1730,10,8,0,3,0,0,-1,0,0,0
+1,257,259,256,4,0,0,22,0,0,0,-1--1--1,,1|(5593,1730)|
+1,258,259,250,100,0,0,22,0,0,0,-1--1--1,,1|(5461,1730)|
+11,259,48,5527,1730,6,8,34,3,0,0,1,0,0,0
+10,260,effect window expiry,5527,1765,73,27,40,3,0,0,-1,0,0,0
+1,261,241,255,1,0,0,0,0,64,0,-1--1--1,,1|(4928,1794)|
+1,262,255,260,1,0,0,0,0,64,0,-1--1--1,,1|(5324,1617)|
+1,263,242,260,1,0,0,0,0,64,0,-1--1--1,,1|(5597,1808)|
+1,264,250,243,1,0,0,0,0,64,0,-1--1--1,,1|(5366,1807)|
+10,265,eligible population,5189,1879,78,44,8,130,0,3,-1,0,0,0,128-128-128,0-0-0,|18||128-128-128
+1,266,265,255,1,0,0,0,0,64,0,-1--1--1,,1|(5121,1847)|
+1,267,265,243,1,0,0,0,0,64,0,-1--1--1,,1|(5283,1901)|
+1,268,235,161,1,0,0,0,0,64,0,-1--1--1,,1|(4140,1462)|
+1,269,27,1,0,0,0,0,0,64,1,-1--1--1,,1|(5924,976)|
+10,270,coverage pathway selector,4350,1563,86,27,8,3,0,0,0,0,0,0
+1,271,270,209,1,0,0,0,0,64,0,-1--1--1,,1|(4247,1457)|
+1,272,270,156,1,0,0,0,0,64,0,-1--1--1,,1|(4410,1521)|
+10,273,portfolio structure selector,3887,2353,92,27,8,3,0,0,0,0,0,0
+10,274,portfolio budget constraint selector,3751,2818,93,27,8,3,0,0,0,0,0,0
+10,275,portfolio programme membership,3540,1922,105,54,8,131,0,0,0,0,0,0
+10,276,selected portfolio switch,4668,2259,90,49,8,131,0,0,0,0,0,0
+10,277,programme realized effectiveness,4040,1917,100,27,8,3,0,0,0,0,0,0
+10,278,programme annual cost per participant,3652,2005,97,27,8,3,0,0,0,0,0,0
+10,279,portfolio eligibility fraction,4825,2647,90,27,8,3,0,0,0,0,0,0
+10,280,eligible portfolio population,4758,2517,83,27,8,3,0,0,0,0,0,0
+1,281,279,280,1,0,0,0,0,64,0,-1--1--1,,1|(4822,2560)|
+1,282,276,280,1,0,0,0,0,64,0,-1--1--1,,1|(4768,2376)|
+10,283,portfolio effect interaction multiplier,4771,2074,165,27,8,3,0,0,0,0,0,0
+10,284,portfolio cost multiplier,3688,2088,97,41,8,131,0,0,0,0,0,0
+10,285,independent portfolio effectiveness,4131,1836,114,38,8,131,0,0,0,0,0,0
+1,286,275,285,1,0,0,0,0,64,0,-1--1--1,,1|(3792,1797)|
+1,287,277,285,1,0,0,0,0,64,0,-1--1--1,,1|(4069,1889)|
+10,288,interaction adjusted portfolio effectiveness,4575,1981,126,47,8,131,0,0,0,0,0,0
+1,289,283,288,1,0,0,0,0,64,0,-1--1--1,,1|(4717,2019)|
+10,290,portfolio annual cost per participant,4050,2115,111,38,8,131,0,0,0,0,0,0
+10,291,selected portfolio effectiveness,4361,2157,135,27,8,3,0,0,0,0,0,0
+1,292,288,291,1,0,0,0,0,64,0,-1--1--1,,1|(4507,2083)|
+1,293,276,291,0,0,0,0,0,64,0,-1--1--1,,1|(4516,2209)|
+10,294,selected portfolio cost per participant,4115,2280,123,40,8,3,0,0,0,0,0,0
+1,295,290,294,0,0,0,0,0,64,0,-1--1--1,,1|(4078,2190)|
+1,296,276,294,1,0,0,0,0,64,0,-1--1--1,,1|(4405,2249)|
+10,297,selected eligible population,4610,2383,122,27,8,3,0,0,0,0,0,0
+1,298,280,297,1,0,0,0,0,64,0,-1--1--1,,1|(4718,2424)|
+10,299,applied intervention effectiveness,3878,2211,135,27,8,3,0,0,0,0,0,0
+1,300,273,299,1,0,0,0,0,64,0,-1--1--1,,1|(3868,2280)|
+10,301,applied intervention cost per participant,3941,2491,123,40,8,3,0,0,0,0,0,0
+1,302,273,301,1,0,0,0,0,64,0,-1--1--1,,1|(3906,2423)|
+1,303,294,301,1,0,0,0,0,64,0,-1--1--1,,1|(4012,2379)|
+10,304,applied eligible population,4450,2481,122,27,8,3,0,0,0,0,0,0
+10,305,selected portfolio count,4894,2406,97,27,8,3,0,0,0,0,0,0
+1,306,276,305,1,0,0,0,0,64,0,-1--1--1,,1|(4810,2316)|
+10,307,portfolio member count,3524,2117,88,27,8,3,0,0,0,0,0,0
+1,308,275,307,1,0,0,0,0,64,0,-1--1--1,,1|(3518,2026)|
+10,309,budget feasible prevention coverage,4012,2907,115,40,8,3,0,0,0,0,0,0
+10,310,population prevention reach,4434,2686,97,40,8,3,0,0,0,0,0,0
+1,311,309,310,1,0,0,0,0,64,0,-1--1--1,,1|(4405,3063)|
+1,312,304,310,0,0,0,0,0,64,0,-1--1--1,,1|(4443,2570)|
+10,313,unconstrained public programme expenditure by group,4229,2613,114,43,8,131,0,0,0,0,0,0
+1,314,304,313,0,0,0,0,0,64,0,-1--1--1,,1|(4358,2535)|
+1,315,301,313,1,0,0,0,0,64,0,-1--1--1,,1|(4076,2539)|
+10,316,allocated public programme budget by group,3525,2814,110,40,8,3,0,0,0,0,0,0
+10,317,age sex budget allocation share,3610,3202,80,27,8,3,0,0,-1,0,0,0
+10,318,annual total public programme budget cap,3002,2924,103,46,8,131,0,0,-1,0,0,0
+10,319,budget scale factor,4234,2848,99,27,8,3,0,0,0,0,0,0
+10,320,age sex budget allocation share total,3536,3310,105,27,8,3,0,0,0,0,0,0
+1,321,317,320,1,0,0,0,0,64,0,-1--1--1,,1|(3608,3263)|
+10,322,annual public budget overspend,3631,2928,90,27,8,3,0,0,0,0,0,0
+1,323,274,322,1,0,0,0,0,64,0,-1--1--1,,1|(3723,2862)|
+10,324,annual public payer programme expenditure by group,3810,3101,120,40,8,2,0,3,-1,0,0,0,128-128-128,0-0-0,|18||128-128-128
+1,325,324,322,1,0,0,0,0,64,0,-1--1--1,,1|(3771,2990)|
+10,326,population,4685,2695,68,28,8,130,0,3,-1,0,0,0,128-128-128,0-0-0,|18||128-128-128
+1,327,326,310,1,0,0,0,0,64,0,-1--1--1,,1|(4585,2734)|
+10,328,applied intervention effectiveness,5823,796,99,43,8,130,0,3,-1,0,0,0,128-128-128,0-0-0,|18||128-128-128
+1,329,328,36,0,0,0,0,0,64,0,-1--1--1,,1|(5714,802)|
+10,330,population prevention reach,5663,635,95,27,8,2,0,3,-1,0,0,0,128-128-128,0-0-0,|18||128-128-128
+1,331,330,36,1,0,0,0,0,64,0,-1--1--1,,1|(5628,718)|
+10,332,public payer programme financing share,3892,2623,107,40,8,2,0,3,-1,0,0,0,128-128-128,0-0-0,|18||128-128-128
+1,333,332,313,1,0,0,0,0,64,0,-1--1--1,,1|(4027,2613)|
+10,334,effective prevention coverage,4372,2948,109,27,8,2,0,3,-1,0,0,0,128-128-128,0-0-0,|18||128-128-128
+1,335,334,309,1,0,0,0,0,64,0,-1--1--1,,1|(4251,3035)|
+1,336,92,301,1,0,0,0,0,64,0,-1--1--1,,1|(4025,2431)|
+1,337,273,304,1,0,0,0,0,64,0,-1--1--1,,1|(4161,2362)|
+1,338,297,304,0,0,0,0,0,64,0,-1--1--1,,1|(4535,2427)|
+1,339,91,299,1,0,0,0,0,64,0,-1--1--1,,1|(3786,2251)|
+1,340,291,299,0,0,0,0,0,64,0,-1--1--1,,1|(4126,2182)|
+10,341,eligible population,4455,2350,61,27,8,2,0,3,-1,0,0,0,128-128-128,0-0-0,|18||128-128-128
+1,342,341,304,1,0,0,0,0,64,0,-1--1--1,,1|(4438,2415)|
+1,343,334,310,1,0,0,0,0,64,0,-1--1--1,,1|(4442,2834)|
+10,344,budget coverage capacity,3571,2514,116,27,8,3,0,0,0,0,0,0
+1,345,316,344,1,0,0,0,0,64,0,-1--1--1,,1|(3526,2603)|
+1,346,301,344,0,0,0,0,0,64,0,-1--1--1,,1|(3759,2501)|
+1,347,274,344,1,0,0,0,0,64,0,-1--1--1,,1|(3716,2654)|
+10,348,budget constrained desired prevention coverage,4381,1819,135,40,8,3,0,0,0,0,0,0
+1,349,175,348,1,0,0,0,0,64,0,-1--1--1,,1|(4140,1739)|
+1,350,348,161,1,0,0,0,0,64,0,-1--1--1,,1|(4206,1720)|
+1,351,348,166,1,0,0,0,0,64,0,-1--1--1,,1|(4618,1726)|
+1,352,344,309,1,0,0,0,0,64,0,-1--1--1,,1|(3852,2697)|
+10,353,normalized age sex budget allocation share,3548,3065,117,27,8,3,0,0,0,0,0,0
+1,354,317,353,1,0,0,0,0,64,0,-1--1--1,,1|(3607,3126)|
+1,355,320,353,1,0,0,0,0,64,0,-1--1--1,,1|(3459,3238)|
+1,356,353,316,1,0,0,0,0,64,0,-1--1--1,,1|(3471,2954)|
+1,357,309,319,1,0,0,0,0,64,0,-1--1--1,,1|(4178,2911)|
+10,358,portfolio selection error,4973,2500,73,27,8,3,0,0,0,0,0,0
+1,359,305,358,1,0,0,0,0,64,0,-1--1--1,,1|(4927,2466)|
+10,360,invalid portfolio selection count,5112,2411,81,27,8,3,0,0,0,0,0,0
+1,361,358,360,1,0,0,0,0,64,0,-1--1--1,,1|(5048,2503)|
+1,362,334,319,1,0,0,0,0,64,0,-1--1--1,,1|(4360,2898)|
+1,363,332,344,1,0,0,0,0,64,0,-1--1--1,,1|(3753,2555)|
+10,364,annual intervention expenditure by group,4175,2730,108,27,8,3,0,0,0,0,0,0
+1,365,304,364,1,0,0,0,0,64,0,-1--1--1,,1|(4378,2623)|
+1,366,301,364,1,0,0,0,0,64,0,-1--1--1,,1|(4025,2619)|
+1,367,309,364,1,0,0,0,0,64,0,-1--1--1,,1|(4094,2804)|
+10,368,annual intervention expenditure by group,6119,539,115,27,8,2,0,3,-1,0,0,0,128-128-128,0-0-0,|18||128-128-128
+1,369,368,95,0,0,0,0,0,64,0,-1--1--1,,1|(6021,586)|
+10,370,annual intervention expenditure by group,4884,622,115,27,8,2,0,3,-1,0,0,0,128-128-128,0-0-0,|18||128-128-128
+1,371,370,215,1,0,0,0,0,64,0,-1--1--1,,1|(4744,713)|
+10,372,annual nonfatal medical cost avoided by prevention by group,5355,754,118,39,8,131,0,0,0,0,0,0
+1,373,98,372,1,0,0,0,0,64,0,-1--1--1,,1|(5301,645)|
+1,374,47,372,1,0,0,0,0,64,0,-1--1--1,,1|(5448,874)|
+1,375,372,187,0,0,0,0,0,64,0,-1--1--1,,1|(5187,793)|
+10,376,annual net direct medical cost saving by group,5095,698,114,40,8,3,0,0,0,0,0,0
+10,377,annual net public payer budget saving by group,4883,730,118,27,8,3,0,0,0,0,0,0
+1,378,187,377,1,0,0,0,0,64,0,-1--1--1,,1|(4956,765)|
+1,379,215,377,1,0,0,0,0,64,0,-1--1--1,,1|(4781,774)|
+1,380,372,376,1,0,0,0,0,64,0,-1--1--1,,1|(5239,691)|
+1,381,370,376,1,0,0,0,0,64,0,-1--1--1,,1|(4996,624)|
+10,382,invalid portfolio selection count,4788,3198,89,27,8,2,0,3,-1,0,0,0,128-128-128,0-0-0,|18||128-128-128
+10,383,portfolio programme participation fraction,3789,1686,106,27,8,3,0,0,0,0,0,0
+10,384,invalid programme participation fraction count,5373,2438,106,40,8,3,0,0,0,0,0,0
+10,385,portfolio input validation error count,5213,2274,109,27,8,3,0,0,0,0,0,0
+1,386,360,385,1,0,0,0,0,64,0,-1--1--1,,1|(5181,2349)|
+1,387,384,385,0,0,0,0,0,64,0,-1--1--1,,1|(5291,2354)|
+10,388,invalid selected portfolio switch value count,4971,2201,110,40,8,3,0,0,0,0,0,0
+1,389,388,385,1,0,0,0,0,64,0,-1--1--1,,1|(5133,2212)|
+1,390,276,388,1,0,0,0,0,64,0,-1--1--1,,1|(4819,2191)|
+10,391,portfolio programme participation fraction,5225,2572,114,27,8,2,0,3,-1,0,0,0,128-128-128,0-0-0,|18||128-128-128
+1,392,391,384,1,0,0,0,0,64,0,-1--1--1,,1|(5319,2521)|
+10,393,portfolio structure selector,4756,2969,95,27,8,2,0,3,-1,0,0,0,128-128-128,0-0-0,|18||128-128-128
+10,394,coverage pathway selector,4770,2869,93,27,8,2,0,3,-1,0,0,0,128-128-128,0-0-0,|18||128-128-128
+10,395,portfolio budget constraint selector,4757,3061,100,27,8,2,0,3,-1,0,0,0,128-128-128,0-0-0,|18||128-128-128
+10,396,desired prevention coverage,4268,2485,101,27,8,2,0,3,-1,0,0,0,128-128-128,0-0-0,|18||128-128-128
+1,397,396,313,0,0,0,0,0,64,0,-1--1--1,,1|(4253,2534)|
+1,398,326,280,1,0,0,0,0,64,0,-1--1--1,,1|(4759,2601)|
+10,399,applied eligible population,3742,2428,84,27,8,2,0,3,-1,0,0,0,128-128-128,0-0-0,|18||128-128-128
+1,400,399,344,1,0,0,0,0,64,0,-1--1--1,,1|(3647,2445)|
+10,401,portfolio structure selector,4573,2566,95,27,8,2,0,3,-1,0,0,0,128-128-128,0-0-0,|18||128-128-128
+1,402,401,310,1,0,0,0,0,64,0,-1--1--1,,1|(4565,2618)|
+10,403,annual nonfatal medical cost avoided by prevention,5314,1067,128,40,8,2,0,3,-1,0,0,0,128-128-128,0-0-0,|18||128-128-128
+1,404,403,102,1,0,0,0,0,64,0,-1--1--1,,1|(5357,987)|
+10,405,budget coverage capacity,4625,1883,91,27,8,2,0,3,-1,0,0,0,128-128-128,0-0-0,|18||128-128-128
+1,406,405,348,1,0,0,0,0,64,0,-1--1--1,,1|(4524,1843)|
+10,407,portfolio adherence mechanism selector,3448,1393,99,27,8,3,0,0,0,0,0,0
+10,408,programme additional burden coefficient,3296,1494,110,27,8,3,0,0,0,0,0,0
+10,409,portfolio programme load,3554,1776,82,27,8,3,0,0,0,0,0,0
+1,410,275,409,1,0,0,0,0,64,0,-1--1--1,,1|(3543,1839)|
+1,411,383,409,1,0,0,0,0,64,0,-1--1--1,,1|(3670,1713)|
+10,412,portfolio realised participation fraction,3496,1551,106,27,8,3,0,0,0,0,0,0
+1,413,407,412,1,0,0,0,0,64,0,-1--1--1,,1|(3446,1461)|
+1,414,383,412,1,0,0,0,0,64,0,-1--1--1,,1|(3677,1602)|
+1,415,408,412,1,0,0,0,0,64,0,-1--1--1,,1|(3383,1534)|
+10,416,portfolio exposure C01,3126,1696,70,27,8,3,0,0,0,0,0,0
+10,417,portfolio exposure C02,3172,1841,70,27,8,3,0,0,0,0,0,0
+10,418,portfolio exposure C03,3169,1969,70,27,8,3,0,0,0,0,0,0
+10,419,portfolio exposure C04,3231,2094,70,27,8,3,0,0,0,0,0,0
+1,420,275,416,0,0,0,0,0,64,0,-1--1--1,,1|(3314,1798)|
+1,421,412,416,1,0,0,0,0,64,0,-1--1--1,,1|(3261,1600)|
+1,422,275,417,0,0,0,0,0,64,0,-1--1--1,,1|(3345,1879)|
+1,423,412,417,1,0,0,0,0,64,0,-1--1--1,,1|(3369,1693)|
+1,424,275,418,0,0,0,0,0,64,0,-1--1--1,,1|(3343,1946)|
+1,425,412,418,1,0,0,0,0,64,0,-1--1--1,,1|(3407,1777)|
+1,426,275,419,0,0,0,0,0,64,0,-1--1--1,,1|(3367,2018)|
+1,427,412,419,1,0,0,0,0,64,0,-1--1--1,,1|(3439,1840)|
+10,428,portfolio common participation weight,3145,2713,100,27,8,3,0,0,0,0,0,0
+10,429,portfolio fully common participation effectiveness,3351,2285,117,40,8,3,0,0,0,0,0,0
+1,430,417,429,1,0,0,0,0,64,0,-1--1--1,,1|(3113,2118)|
+1,431,418,429,1,0,0,0,0,64,0,-1--1--1,,1|(3196,2120)|
+1,432,419,429,1,0,0,0,0,64,0,-1--1--1,,1|(3282,2177)|
+10,433,portfolio effectiveness after common participation,3353,2582,113,40,8,3,0,0,0,0,0,0
+10,434,portfolio common participation mechanism selector,3088,2812,123,40,8,3,0,0,-1,0,0,0
+1,435,434,433,1,0,0,0,0,64,0,-1--1--1,,1|(3324,2754)|
+1,436,428,433,1,0,0,0,0,64,0,-1--1--1,,1|(3261,2682)|
+1,437,429,433,1,0,0,0,0,64,0,-1--1--1,,1|(3334,2420)|
+10,438,portfolio resource mechanism selector,4322,2080,104,27,8,3,0,0,0,0,0,0
+10,439,programme potentially shareable cost per participant,3118,178,114,40,8,3,0,0,0,0,0,0
+10,440,portfolio resource sharing fraction,2934,158,90,27,8,3,0,0,0,0,0,0
+10,441,portfolio coordination cost per participant,3383,310,89,39,8,131,0,0,0,0,0,0
+10,442,baseline portfolio annual cost per participant,3883,1888,88,40,8,3,0,0,0,0,0,0
+1,443,284,442,1,0,0,0,0,64,0,-1--1--1,,1|(3808,1998)|
+1,444,275,442,0,0,0,0,0,64,0,-1--1--1,,1|(3713,1904)|
+1,445,383,442,0,0,0,0,0,64,0,-1--1--1,,1|(3829,1774)|
+1,446,278,442,1,0,0,0,0,64,0,-1--1--1,,1|(3730,1941)|
+10,447,portfolio shared resource saving per participant,3055,394,98,40,8,3,0,0,0,0,0,0
+1,448,440,447,1,0,0,0,0,64,0,-1--1--1,,1|(2937,249)|
+1,449,439,447,1,0,0,0,0,64,0,-1--1--1,,1|(3053,279)|
+1,450,442,290,1,0,0,0,0,64,0,-1--1--1,,1|(3936,2048)|
+1,451,438,290,0,0,0,0,0,64,0,-1--1--1,,1|(4196,2095)|
+10,452,portfolio effective common participation weight,3001,2606,136,61,8,131,0,0,0,0,0,0
+1,453,434,452,1,0,0,0,0,64,0,-1--1--1,,1|(2995,2768)|
+1,454,428,452,1,0,0,0,0,64,0,-1--1--1,,1|(3046,2690)|
+10,455,portfolio joint participation C01 C02,2904,1852,112,27,8,3,0,0,0,0,0,0
+1,456,452,455,1,0,0,0,0,64,0,-1--1--1,,1|(2741,2256)|
+1,457,416,455,1,0,0,0,0,64,0,-1--1--1,,1|(3037,1767)|
+1,458,417,455,1,0,0,0,0,64,0,-1--1--1,,1|(3065,1844)|
+10,459,portfolio joint participation C01 C03,2943,2283,112,27,8,3,0,0,0,0,0,0
+1,460,452,459,1,0,0,0,0,64,0,-1--1--1,,1|(2926,2415)|
+10,461,portfolio joint participation C01 C04,2877,2102,112,27,8,3,0,0,0,0,0,0
+1,462,452,461,1,0,0,0,0,64,0,-1--1--1,,1|(2857,2426)|
+10,463,portfolio joint participation C02 C03,2697,1833,112,27,8,3,0,0,0,0,0,0
+1,464,452,463,1,0,0,0,0,64,0,-1--1--1,,1|(2688,2305)|
+1,465,417,463,1,0,0,0,0,64,0,-1--1--1,,1|(3017,1784)|
+10,466,portfolio joint participation C02 C04,2538,2359,112,27,8,3,0,0,0,0,0,0
+1,467,452,466,1,0,0,0,0,64,0,-1--1--1,,1|(2758,2504)|
+10,468,portfolio joint participation C03 C04,3159,2324,112,27,8,3,0,0,0,0,0,0
+1,469,452,468,1,0,0,0,0,64,0,-1--1--1,,1|(3131,2468)|
+1,470,419,468,0,0,0,0,0,64,0,-1--1--1,,1|(3197,2202)|
+10,471,portfolio triple participation C01 C02 C03,2718,1669,112,40,8,3,0,0,0,0,0,0
+10,472,portfolio triple participation C01 C02 C04,2412,1437,112,40,8,3,0,0,0,0,0,0
+10,473,portfolio triple participation C01 C03 C04,2791,982,112,40,8,3,0,0,0,0,0,0
+10,474,portfolio triple participation C02 C03 C04,2393,2642,112,40,8,3,0,0,0,0,0,0
+1,475,452,474,0,0,0,0,0,64,0,-1--1--1,,1|(2691,2624)|
+10,476,portfolio fraction in two or more programme,3117,912,103,40,8,3,0,0,0,0,0,0
+1,477,473,476,1,0,0,0,0,64,0,-1--1--1,,1|(2963,982)|
+1,478,473,447,1,0,0,0,0,64,0,-1--1--1,,1|(3000,775)|
+10,479,portfolio adherence mechanism selector,1715,678,107,27,8,2,0,3,-1,0,0,0,128-128-128,0-0-0,|18||128-128-128
+10,480,portfolio common participation mechanism selector,1738,794,123,40,8,2,0,3,-1,0,0,0,128-128-128,0-0-0,|18||128-128-128
+10,481,portfolio resource mechanism selector,1752,905,107,27,8,2,0,3,-1,0,0,0,128-128-128,0-0-0,|18||128-128-128
+10,482,pair health interaction beta C01 C02,1762,1454,103,40,8,3,0,0,0,0,0,0
+10,483,pair health interaction beta C01 C03,1893,1696,103,40,8,3,0,0,0,0,0,0
+10,484,pair health interaction beta C01 C04,2203,2116,103,40,8,3,0,0,0,0,0,0
+10,485,pair health interaction beta C02 C03,1808,2255,84,43,8,131,0,0,0,0,0,0
+10,486,pair health interaction beta C02 C04,2462,2167,103,40,8,3,0,0,0,0,0,0
+10,487,pair health interaction beta C03 C04,1753,2503,103,40,8,3,0,0,0,0,0,0
+10,488,portfolio health interaction mechanism selector,4937,1997,114,40,8,3,0,0,0,0,0,0
+10,489,portfolio pair only effect increment C01 C02,2123,1564,107,40,8,3,0,0,0,0,0,0
+1,490,482,489,1,0,0,0,0,64,0,-1--1--1,,1|(1968,1476)|
+1,491,471,489,1,0,0,0,0,64,0,-1--1--1,,1|(2412,1655)|
+1,492,472,489,0,0,0,0,0,64,0,-1--1--1,,1|(2273,1497)|
+10,493,portfolio pair only effect increment C01 C03,2144,1830,107,40,8,3,0,0,0,0,0,0
+1,494,483,493,1,0,0,0,0,64,0,-1--1--1,,1|(2062,1719)|
+1,495,471,493,0,0,0,0,0,64,0,-1--1--1,,1|(2435,1747)|
+10,496,portfolio pair only effect increment C01 C04,2117,1945,107,40,8,3,0,0,0,0,0,0
+1,497,484,496,1,0,0,0,0,64,0,-1--1--1,,1|(2169,1993)|
+10,498,portfolio pair only effect increment C02 C03,2040,2259,107,40,8,3,0,0,0,0,0,0
+1,499,485,498,1,0,0,0,0,64,0,-1--1--1,,1|(1928,2276)|
+1,500,474,498,0,0,0,0,0,64,0,-1--1--1,,1|(2221,2455)|
+10,501,portfolio pair only effect increment C02 C04,2336,2283,107,40,8,3,0,0,0,0,0,0
+1,502,486,501,0,0,0,0,0,64,0,-1--1--1,,1|(2404,2220)|
+1,503,466,501,0,0,0,0,0,64,0,-1--1--1,,1|(2461,2329)|
+1,504,474,501,1,0,0,0,0,64,0,-1--1--1,,1|(2320,2473)|
+10,505,portfolio pair only effect increment C03 C04,2023,2643,107,40,8,3,0,0,0,0,0,0
+1,506,487,505,1,0,0,0,0,64,0,-1--1--1,,1|(1864,2577)|
+1,507,474,505,1,0,0,0,0,64,0,-1--1--1,,1|(2209,2665)|
+10,508,programme realized effectiveness,1712,1877,120,47,8,130,0,3,-1,0,0,0,128-128-128,0-0-0,|18||128-128-128
+1,509,508,489,1,0,0,0,0,64,0,-1--1--1,,1|(1771,1614)|
+1,510,508,493,1,0,0,0,0,64,0,-1--1--1,,1|(1871,1795)|
+1,511,508,496,0,0,0,0,0,64,0,-1--1--1,,1|(1914,1910)|
+1,512,508,498,1,0,0,0,0,64,0,-1--1--1,,1|(1845,2075)|
+10,513,programme realized effectiveness,2177,2484,74,40,8,2,0,3,-1,0,0,0,128-128-128,0-0-0,|18||128-128-128
+1,514,513,505,1,0,0,0,0,64,0,-1--1--1,,1|(2101,2535)|
+1,515,513,501,1,0,0,0,0,64,0,-1--1--1,,1|(2233,2393)|
+10,516,portfolio exposure C01,2576,1238,78,27,8,2,0,3,-1,0,0,0,128-128-128,0-0-0,|18||128-128-128
+10,517,portfolio exposure C03,2785,1354,78,27,8,2,0,3,-1,0,0,0,128-128-128,0-0-0,|18||128-128-128
+10,518,portfolio exposure C04,2489,1141,78,27,8,2,0,3,-1,0,0,0,128-128-128,0-0-0,|18||128-128-128
+1,519,518,473,1,0,0,0,0,64,0,-1--1--1,,1|(2588,1029)|
+1,520,517,473,1,0,0,0,0,64,0,-1--1--1,,1|(2797,1180)|
+1,521,516,473,1,0,0,0,0,64,0,-1--1--1,,1|(2645,1113)|
+10,522,portfolio triple participation C01 C03 C04,2030,2799,122,50,8,130,0,3,-1,0,0,0,128-128-128,0-0-0,|18||128-128-128
+1,523,522,505,1,0,0,0,0,64,0,-1--1--1,,1|(2035,2714)|
+10,524,portfolio effective common participation weight,2417,778,110,40,8,2,0,3,-1,0,0,0,128-128-128,0-0-0,|18||128-128-128
+1,525,524,473,0,0,0,0,0,64,0,-1--1--1,,1|(2597,876)|
+10,526,portfolio triple participation C01 C02 C03,2747,635,95,42,8,130,0,3,-1,0,0,0,128-128-128,0-0-0,|18||128-128-128
+10,527,portfolio triple participation C01 C02 C04,3207,611,112,40,8,2,0,3,-1,0,0,0,128-128-128,0-0-0,|18||128-128-128
+10,528,portfolio triple participation C01 C03 C04,2074,2075,112,40,8,2,0,3,-1,0,0,0,128-128-128,0-0-0,|18||128-128-128
+10,529,portfolio triple participation C02 C03 C04,3554,547,112,40,8,2,0,3,-1,0,0,0,128-128-128,0-0-0,|18||128-128-128
+1,530,526,476,1,0,0,0,0,64,0,-1--1--1,,1|(2837,834)|
+1,531,527,476,1,0,0,0,0,64,0,-1--1--1,,1|(3151,751)|
+1,532,529,476,1,0,0,0,0,64,0,-1--1--1,,1|(3418,861)|
+10,533,portfolio joint participation C01 C02,3101,694,88,40,8,2,0,3,-1,0,0,0,128-128-128,0-0-0,|18||128-128-128
+10,534,portfolio joint participation C01 C03,2634,563,88,40,8,2,0,3,-1,0,0,0,128-128-128,0-0-0,|18||128-128-128
+10,535,portfolio joint participation C01 C04,2960,587,88,40,8,2,0,3,-1,0,0,0,128-128-128,0-0-0,|18||128-128-128
+10,536,portfolio joint participation C02 C03,2866,725,88,40,8,2,0,3,-1,0,0,0,128-128-128,0-0-0,|18||128-128-128
+10,537,portfolio joint participation C02 C04,3323,710,88,40,8,2,0,3,-1,0,0,0,128-128-128,0-0-0,|18||128-128-128
+10,538,portfolio joint participation C03 C04,3370,804,88,40,8,2,0,3,-1,0,0,0,128-128-128,0-0-0,|18||128-128-128
+1,539,533,476,1,0,0,0,0,64,0,-1--1--1,,1|(3104,795)|
+1,540,534,476,1,0,0,0,0,64,0,-1--1--1,,1|(2766,817)|
+1,541,535,476,1,0,0,0,0,64,0,-1--1--1,,1|(2975,742)|
+1,542,536,476,1,0,0,0,0,64,0,-1--1--1,,1|(2975,860)|
+1,543,537,476,1,0,0,0,0,64,0,-1--1--1,,1|(3207,799)|
+1,544,538,476,1,0,0,0,0,64,0,-1--1--1,,1|(3232,839)|
+1,545,528,496,1,0,0,0,0,64,0,-1--1--1,,1|(2112,2004)|
+10,546,portfolio triple effect increment C01 C02 C03,1412,1600,148,40,8,3,0,0,0,0,0,0
+1,547,482,546,1,0,0,0,0,64,0,-1--1--1,,1|(1540,1495)|
+1,548,483,546,0,0,0,0,0,64,0,-1--1--1,,1|(1681,1653)|
+10,549,portfolio triple effect increment C01 C02 C04,1316,1820,123,27,8,3,0,0,0,0,0,0
+10,550,portfolio triple effect increment C01 C03 C04,1438,2133,123,27,8,3,0,0,0,0,0,0
+10,551,portfolio triple effect increment C02 C03 C04,1544,2260,123,27,8,3,0,0,0,0,0,0
+1,552,485,551,1,0,0,0,0,64,0,-1--1--1,,1|(1695,2275)|
+1,553,487,551,1,0,0,0,0,64,0,-1--1--1,,1|(1628,2371)|
+10,554,portfolio extra health interaction effect,1293,2446,107,27,8,3,0,0,0,0,0,0
+1,555,505,554,1,0,0,0,0,64,0,-1--1--1,,1|(1634,2601)|
+1,556,546,554,1,0,0,0,0,64,0,-1--1--1,,1|(946,2002)|
+1,557,549,554,1,0,0,0,0,64,0,-1--1--1,,1|(1166,2129)|
+1,558,550,554,1,0,0,0,0,64,0,-1--1--1,,1|(1339,2274)|
+1,559,551,554,1,0,0,0,0,64,0,-1--1--1,,1|(1409,2329)|
+10,560,Time,1026,2348,41,15,8,2,0,3,-1,0,0,0,128-128-128,0-0-0,|18||128-128-128
+1,561,560,554,1,0,0,0,0,64,0,-1--1--1,,1|(1116,2399)|
+1,562,488,288,1,0,0,0,0,64,0,-1--1--1,,1|(4793,1981)|
+10,563,portfolio effectiveness after common participation,4887,1928,120,40,8,2,0,3,-1,0,0,0,128-128-128,0-0-0,|18||128-128-128
+1,564,563,288,1,0,0,0,0,64,0,-1--1--1,,1|(4731,1912)|
+10,565,portfolio extra health interaction effect,4397,1900,114,27,8,2,0,3,-1,0,0,0,128-128-128,0-0-0,|18||128-128-128
+1,566,565,288,1,0,0,0,0,64,0,-1--1--1,,1|(4545,1907)|
+1,567,508,549,0,0,0,0,0,64,0,-1--1--1,,1|(1522,1849)|
+1,568,508,546,0,0,0,0,0,64,0,-1--1--1,,1|(1563,1739)|
+1,569,508,550,1,0,0,0,0,64,0,-1--1--1,,1|(1638,2031)|
+1,570,508,551,1,0,0,0,0,64,0,-1--1--1,,1|(1704,2096)|
+10,571,programme burden weight,3579,1651,72,27,8,3,0,0,0,0,0,0
+10,572,portfolio incremental burden tolerance,3724,1033,90,42,8,131,0,0,0,0,0,0
+1,573,571,409,0,0,0,0,0,64,0,-1--1--1,,1|(3567,1706)|
+10,574,portfolio burden capacity factor,3678,1327,82,27,8,3,0,0,0,0,0,0
+1,575,574,412,1,0,0,0,0,64,0,-1--1--1,,1|(3635,1465)|
+10,576,portfolio realised burden load,3782,1507,86,27,8,3,0,0,0,0,0,0
+1,577,412,576,0,0,0,0,0,64,0,-1--1--1,,1|(3642,1528)|
+1,578,571,576,0,0,0,0,0,64,0,-1--1--1,,1|(3674,1583)|
+10,579,portfolio burden excess,3468,1036,82,27,8,3,0,0,0,0,0,0
+1,580,572,579,1,0,0,0,0,64,0,-1--1--1,,1|(3597,1001)|
+1,581,533,447,0,0,0,0,0,64,0,-1--1--1,,1|(3079,550)|
+1,582,534,447,1,0,0,0,0,64,0,-1--1--1,,1|(2795,423)|
+1,583,526,447,1,0,0,0,0,64,0,-1--1--1,,1|(2850,468)|
+1,584,535,447,0,0,0,0,0,64,0,-1--1--1,,1|(3003,496)|
+1,585,536,447,1,0,0,0,0,64,0,-1--1--1,,1|(2898,536)|
+1,586,527,447,1,0,0,0,0,64,0,-1--1--1,,1|(3218,502)|
+1,587,537,447,1,0,0,0,0,64,0,-1--1--1,,1|(3340,545)|
+1,588,538,447,1,0,0,0,0,64,0,-1--1--1,,1|(3424,590)|
+1,589,529,447,1,0,0,0,0,64,0,-1--1--1,,1|(3457,450)|
+10,590,portfolio cost multiplier,2803,230,75,27,8,2,0,3,-1,0,0,0,128-128-128,0-0-0,|18||128-128-128
+10,591,baseline portfolio annual cost per participant,2723,333,95,40,8,2,0,3,-1,0,0,0,128-128-128,0-0-0,|18||128-128-128
+1,592,591,447,0,0,0,0,0,64,0,-1--1--1,,1|(2880,361)|
+1,593,590,447,1,0,0,0,0,64,0,-1--1--1,,1|(3023,382)|
+10,594,independent portfolio effectiveness,3449,2430,74,40,8,2,0,3,-1,0,0,0,128-128-128,0-0-0,|18||128-128-128
+1,595,594,433,0,0,0,0,0,64,0,-1--1--1,,1|(3404,2500)|
+10,596,programme realized effectiveness,3602,2239,74,40,8,2,0,3,-1,0,0,0,128-128-128,0-0-0,|18||128-128-128
+1,597,596,429,0,0,0,0,0,64,0,-1--1--1,,1|(3504,2256)|
+10,598,portfolio shared resource saving per participant,4112,2000,98,40,8,2,0,3,-1,0,0,0,128-128-128,0-0-0,|18||128-128-128
+1,599,598,290,0,0,0,0,0,64,0,-1--1--1,,1|(4083,2052)|
+10,600,portfolio maximum single programme load,3203,1308,114,27,8,3,0,0,0,0,0,0
+10,601,portfolio incremental combination load,3262,1198,106,27,8,3,0,0,0,0,0,0
+1,602,600,601,0,0,0,0,0,64,0,-1--1--1,,1|(3228,1259)|
+10,603,portfolio burden overload ratio,3593,1152,82,27,8,3,0,0,0,0,0,0
+1,604,572,603,0,0,0,0,0,64,0,-1--1--1,,1|(3655,1095)|
+1,605,601,603,1,0,0,0,0,64,0,-1--1--1,,1|(3433,1251)|
+1,606,407,574,1,0,0,0,0,64,0,-1--1--1,,1|(3514,1335)|
+1,607,603,574,1,0,0,0,0,64,0,-1--1--1,,1|(3705,1239)|
+1,608,603,412,1,0,0,0,0,64,0,-1--1--1,,1|(3563,1346)|
+1,609,601,579,1,0,0,0,0,64,0,-1--1--1,,1|(3309,1091)|
+10,610,portfolio coordination cost fraction,3603,231,87,40,8,3,0,0,0,0,0,0
+1,611,610,441,0,0,0,0,0,64,0,-1--1--1,,1|(3500,267)|
+1,612,447,441,1,0,0,0,0,64,0,-1--1--1,,1|(3193,319)|
+10,613,portfolio coordination cost per participant,4309,2000,118,27,8,2,0,3,-1,0,0,0,128-128-128,0-0-0,|18||128-128-128
+1,614,613,290,0,0,0,0,0,64,0,-1--1--1,,1|(4198,2049)|
+10,615,portfolio net implementation saving per participant,3399,145,114,40,8,3,0,0,0,0,0,0
+1,616,441,615,1,0,0,0,0,64,0,-1--1--1,,1|(3344,226)|
+1,617,447,615,1,0,0,0,0,64,0,-1--1--1,,1|(3158,256)|
+10,618,portfolio health interaction mechanism selector,1728,997,114,40,8,2,0,3,-1,0,0,0,128-128-128,0-0-0,|18||128-128-128
+10,619,joint search mode selector,3280,3078,90,27,8,3,0,0,0,0,0,0
+10,620,joint search configuration code,2472,2912,95,27,8,3,0,0,0,0,0,0
+10,621,joint search budget code,2458,3026,62,27,8,3,0,0,0,0,0,0
+10,622,joint search scenario code,2456,3134,70,27,8,3,0,0,0,0,0,0
+10,623,joint search annual budget cap,2960,3079,95,27,8,3,0,0,0,0,0,0
+10,624,joint search age budget weight,3094,3395,79,27,8,3,0,0,0,0,0,0
+10,625,joint search programme selection,2519,3256,105,27,8,3,0,0,0,0,0,0
+10,626,joint search programme participation,3868,1589,64,40,8,3,0,0,0,0,0,0
+10,627,joint search age budget weight total,3282,3498,97,27,8,3,0,0,0,0,0,0
+1,628,624,627,1,0,0,0,0,64,0,-1--1--1,,1|(3141,3466)|
+10,629,joint search normalized age budget share,3356,3333,77,40,8,3,0,0,0,0,0,0
+1,630,624,629,1,0,0,0,0,64,0,-1--1--1,,1|(3214,3332)|
+1,631,627,629,1,0,0,0,0,64,0,-1--1--1,,1|(3262,3414)|
+10,632,joint search population sex share within age,6202,946,115,27,8,3,0,0,0,0,0,0
+1,633,1,632,0,0,0,0,0,64,0,-1--1--1,,1|(6037,1019)|
+10,634,joint search age sex budget allocation share,3356,3188,117,27,8,3,0,0,0,0,0,0
+1,635,629,634,1,0,0,0,0,64,0,-1--1--1,,1|(3329,3265)|
+10,636,joint search population sex share within age,3091,3261,104,40,8,2,0,3,-1,0,0,0,128-128-128,0-0-0,|18||128-128-128
+1,637,636,634,1,0,0,0,0,64,0,-1--1--1,,1|(3185,3181)|
+10,638,applied annual total public programme budget cap,3283,2960,99,40,8,3,0,0,0,0,0,0
+1,639,623,638,1,0,0,0,0,64,0,-1--1--1,,1|(3121,3042)|
+1,640,619,638,1,0,0,0,0,64,0,-1--1--1,,1|(3292,3021)|
+1,641,619,353,0,0,0,0,0,64,0,-1--1--1,,1|(3393,3072)|
+1,642,634,353,0,0,0,0,0,64,0,-1--1--1,,1|(3445,3130)|
+10,643,joint search programme selection,4959,2286,112,27,8,2,0,3,-1,0,0,0,128-128-128,0-0-0,|18||128-128-128
+1,644,643,276,0,0,0,0,0,64,0,-1--1--1,,1|(4809,2272)|
+10,645,portfolio programme membership,4629,2137,115,36,8,130,0,3,-1,0,0,0,128-128-128,0-0-0,|18||128-128-128
+1,646,645,276,0,0,0,0,0,64,0,-1--1--1,,1|(4643,2184)|
+1,647,275,383,1,0,0,0,0,64,0,-1--1--1,,1|(3651,1781)|
+1,648,626,383,0,0,0,0,0,64,0,-1--1--1,,1|(3827,1638)|
+1,649,638,316,0,0,0,0,0,64,0,-1--1--1,,1|(3397,2890)|
+1,650,638,322,0,0,0,0,0,64,0,-1--1--1,,1|(3454,2944)|
+1,651,318,638,1,0,0,0,0,64,0,-1--1--1,,1|(3145,2912)|
+10,652,programme burden weight,3218,1418,80,27,8,2,0,3,-1,0,0,0,128-128-128,0-0-0,|18||128-128-128
+1,653,652,600,0,0,0,0,0,64,0,-1--1--1,,1|(3211,1369)|
+10,654,portfolio programme participation fraction,3008,1400,114,27,8,2,0,3,-1,0,0,0,128-128-128,0-0-0,|18||128-128-128
+1,655,654,600,0,0,0,0,0,64,0,-1--1--1,,1|(3098,1357)|
+10,656,portfolio programme membership,2959,1299,116,39,8,130,0,3,-1,0,0,0,128-128-128,0-0-0,|18||128-128-128
+1,657,656,600,0,0,0,0,0,64,0,-1--1--1,,1|(3075,1303)|
+10,658,portfolio programme load,3017,1182,90,27,8,2,0,3,-1,0,0,0,128-128-128,0-0-0,|18||128-128-128
+1,659,658,601,0,0,0,0,0,64,0,-1--1--1,,1|(3124,1188)|
+10,660,cumulative avoided nonfatal fall cases by group,4735,123,145,55,3,131,0,0,0,0,0,0
+10,661,portfolio pair only effect increment C01 C02,1020,2528,107,40,8,2,0,3,-1,0,0,0,128-128-128,0-0-0,|18||128-128-128
+10,662,portfolio pair only effect increment C01 C03,1017,2613,107,40,8,2,0,3,-1,0,0,0,128-128-128,0-0-0,|18||128-128-128
+10,663,portfolio pair only effect increment C01 C04,1088,2722,107,40,8,2,0,3,-1,0,0,0,128-128-128,0-0-0,|18||128-128-128
+10,664,portfolio pair only effect increment C02 C03,1390,2702,107,40,8,2,0,3,-1,0,0,0,128-128-128,0-0-0,|18||128-128-128
+10,665,portfolio pair only effect increment C02 C04,1251,2780,107,40,8,2,0,3,-1,0,0,0,128-128-128,0-0-0,|18||128-128-128
+1,666,661,554,0,0,0,0,0,64,0,-1--1--1,,1|(1158,2486)|
+1,667,662,554,0,0,0,0,0,64,0,-1--1--1,,1|(1159,2526)|
+1,668,663,554,0,0,0,0,0,64,0,-1--1--1,,1|(1190,2583)|
+1,669,665,554,0,0,0,0,0,64,0,-1--1--1,,1|(1271,2613)|
+1,670,664,554,0,0,0,0,0,64,0,-1--1--1,,1|(1341,2574)|
+10,671,policy implementation start year,944,2435,104,40,8,2,0,3,-1,0,0,0,128-128-128,0-0-0,|18||128-128-128
+1,672,671,554,0,0,0,0,0,64,0,-1--1--1,,1|(1110,2439)|
+10,673,portfolio triple participation C01 C03 C04,1561,1970,112,40,8,2,0,3,-1,0,0,0,128-128-128,0-0-0,|18||128-128-128
+1,674,673,550,1,0,0,0,0,64,0,-1--1--1,,1|(1512,2055)|
+10,675,portfolio triple participation C02 C03 C04,1525,2447,112,40,8,2,0,3,-1,0,0,0,128-128-128,0-0-0,|18||128-128-128
+1,676,675,551,1,0,0,0,0,64,0,-1--1--1,,1|(1521,2351)|
+10,677,pair health interaction beta C02 C03,1444,1446,103,40,8,2,0,3,-1,0,0,0,128-128-128,0-0-0,|18||128-128-128
+1,678,677,546,0,0,0,0,0,64,0,-1--1--1,,1|(1429,1515)|
+10,679,pair health interaction beta C02 C04,1198,1712,103,40,8,2,0,3,-1,0,0,0,128-128-128,0-0-0,|18||128-128-128
+1,680,679,549,0,0,0,0,0,64,0,-1--1--1,,1|(1258,1767)|
+10,681,pair health interaction beta C01 C04,1070,1895,103,40,8,2,0,3,-1,0,0,0,128-128-128,0-0-0,|18||128-128-128
+1,682,681,549,1,0,0,0,0,64,0,-1--1--1,,1|(1141,1820)|
+10,683,pair health interaction beta C01 C03,1436,1916,103,40,8,2,0,3,-1,0,0,0,128-128-128,0-0-0,|18||128-128-128
+1,684,683,550,1,0,0,0,0,64,0,-1--1--1,,1|(1401,2004)|
+10,685,pair health interaction beta C03 C04,1312,2019,103,40,8,2,0,3,-1,0,0,0,128-128-128,0-0-0,|18||128-128-128
+1,686,685,550,1,0,0,0,0,64,0,-1--1--1,,1|(1351,2087)|
+10,687,pair health interaction beta C02 C04,1801,2157,103,40,8,2,0,3,-1,0,0,0,128-128-128,0-0-0,|18||128-128-128
+1,688,687,551,0,0,0,0,0,64,0,-1--1--1,,1|(1663,2212)|
+10,689,pair health interaction beta C01 C04,1277,2227,103,40,8,2,0,3,-1,0,0,0,128-128-128,0-0-0,|18||128-128-128
+1,690,689,550,1,0,0,0,0,64,0,-1--1--1,,1|(1295,2163)|
+10,691,portfolio triple participation C01 C02 C04,2337,2046,112,40,8,2,0,3,-1,0,0,0,128-128-128,0-0-0,|18||128-128-128
+1,692,691,496,0,0,0,0,0,64,0,-1--1--1,,1|(2233,1998)|
+10,693,portfolio joint participation C03 C04,2285,2802,88,40,8,2,0,3,-1,0,0,0,128-128-128,0-0-0,|18||128-128-128
+1,694,693,505,0,0,0,0,0,64,0,-1--1--1,,1|(2160,2726)|
+10,695,portfolio triple participation C01 C02 C03,1870,2375,112,40,8,2,0,3,-1,0,0,0,128-128-128,0-0-0,|18||128-128-128
+1,696,695,498,0,0,0,0,0,64,0,-1--1--1,,1|(1948,2320)|
+10,697,portfolio joint participation C02 C03,1997,2460,88,40,8,2,0,3,-1,0,0,0,128-128-128,0-0-0,|18||128-128-128
+1,698,697,498,0,0,0,0,0,64,0,-1--1--1,,1|(2016,2366)|
+1,699,691,501,0,0,0,0,0,64,0,-1--1--1,,1|(2336,2157)|
+10,700,pair health interaction beta C01 C02,1372,1679,103,40,8,2,0,3,-1,0,0,0,128-128-128,0-0-0,|18||128-128-128
+1,701,700,549,0,0,0,0,0,64,0,-1--1--1,,1|(1344,1749)|
+10,702,portfolio triple participation C01 C02 C04,1072,2017,112,40,8,2,0,3,-1,0,0,0,128-128-128,0-0-0,|18||128-128-128
+1,703,702,549,1,0,0,0,0,64,0,-1--1--1,,1|(1181,1903)|
+10,704,portfolio triple participation C01 C02 C03,1245,1480,112,40,8,2,0,3,-1,0,0,0,128-128-128,0-0-0,|18||128-128-128
+1,705,704,546,0,0,0,0,0,64,0,-1--1--1,,1|(1322,1535)|
+10,706,portfolio joint participation C01 C04,1910,2013,88,40,8,2,0,3,-1,0,0,0,128-128-128,0-0-0,|18||128-128-128
+1,707,706,496,0,0,0,0,0,64,0,-1--1--1,,1|(1997,1985)|
+10,708,portfolio joint participation C01 C03,2393,1942,88,40,8,2,0,3,-1,0,0,0,128-128-128,0-0-0,|18||128-128-128
+1,709,708,493,0,0,0,0,0,64,0,-1--1--1,,1|(2274,1889)|
+10,710,portfolio effective common participation weight,2422,1590,110,40,8,2,0,3,-1,0,0,0,128-128-128,0-0-0,|18||128-128-128
+1,711,710,472,1,0,0,0,0,64,0,-1--1--1,,1|(2383,1526)|
+1,712,710,471,1,0,0,0,0,64,0,-1--1--1,,1|(2568,1615)|
+10,713,portfolio triple participation C01 C03 C04,2172,1675,112,40,8,2,0,3,-1,0,0,0,128-128-128,0-0-0,|18||128-128-128
+1,714,713,493,0,0,0,0,0,64,0,-1--1--1,,1|(2159,1745)|
+1,715,516,472,1,0,0,0,0,64,0,-1--1--1,,1|(2469,1315)|
+1,716,518,472,1,0,0,0,0,64,0,-1--1--1,,1|(2376,1267)|
+10,717,portfolio exposure C02,2622,1524,78,27,8,2,0,3,-1,0,0,0,128-128-128,0-0-0,|18||128-128-128
+1,718,717,472,0,0,0,0,0,64,0,-1--1--1,,1|(2538,1489)|
+1,719,717,471,0,0,0,0,0,64,0,-1--1--1,,1|(2661,1584)|
+1,720,516,471,1,0,0,0,0,64,0,-1--1--1,,1|(2696,1426)|
+1,721,517,471,1,0,0,0,0,64,0,-1--1--1,,1|(2806,1500)|
+10,722,portfolio joint participation C01 C02,2089,1405,88,40,8,2,0,3,-1,0,0,0,128-128-128,0-0-0,|18||128-128-128
+1,723,722,489,0,0,0,0,0,64,0,-1--1--1,,1|(2104,1477)|
+10,724,portfolio exposure C02,2422,2515,78,27,8,2,0,3,-1,0,0,0,128-128-128,0-0-0,|18||128-128-128
+10,725,portfolio exposure C04,2592,2531,78,27,8,2,0,3,-1,0,0,0,128-128-128,0-0-0,|18||128-128-128
+1,726,725,466,1,0,0,0,0,64,0,-1--1--1,,1|(2534,2454)|
+1,727,724,466,1,0,0,0,0,64,0,-1--1--1,,1|(2459,2435)|
+1,728,724,474,0,0,0,0,0,64,0,-1--1--1,,1|(2410,2565)|
+1,729,725,474,1,0,0,0,0,64,0,-1--1--1,,1|(2534,2594)|
+10,730,portfolio exposure C03,2526,2740,78,27,8,2,0,3,-1,0,0,0,128-128-128,0-0-0,|18||128-128-128
+1,731,730,474,0,0,0,0,0,64,0,-1--1--1,,1|(2474,2702)|
+1,732,517,463,1,0,0,0,0,64,0,-1--1--1,,1|(2862,1597)|
+10,733,portfolio exposure C01,3046,2178,78,27,8,2,0,3,-1,0,0,0,128-128-128,0-0-0,|18||128-128-128
+1,734,733,461,0,0,0,0,0,64,0,-1--1--1,,1|(2967,2142)|
+1,735,733,459,1,0,0,0,0,64,0,-1--1--1,,1|(2969,2202)|
+10,736,portfolio exposure C04,2946,1991,78,27,8,2,0,3,-1,0,0,0,128-128-128,0-0-0,|18||128-128-128
+1,737,736,461,0,0,0,0,0,64,0,-1--1--1,,1|(2915,2040)|
+10,738,portfolio exposure C03,3038,2454,78,27,8,2,0,3,-1,0,0,0,128-128-128,0-0-0,|18||128-128-128
+1,739,738,459,1,0,0,0,0,64,0,-1--1--1,,1|(2972,2403)|
+1,740,733,429,0,0,0,0,0,64,0,-1--1--1,,1|(3172,2222)|
+1,741,738,468,0,0,0,0,0,64,0,-1--1--1,,1|(3093,2394)|
+10,742,portfolio realised participation fraction,3993,1727,114,27,8,2,0,3,-1,0,0,0,128-128-128,0-0-0,|18||128-128-128
+1,743,742,285,0,0,0,0,0,64,0,-1--1--1,,1|(4049,1771)|
+10,744,portfolio programme membership,3832,1375,69,40,8,2,0,3,-1,0,0,0,128-128-128,0-0-0,|18||128-128-128
+1,745,744,576,0,0,0,0,0,64,0,-1--1--1,,1|(3807,1440)|
+12,746,48,4345,115,10,8,0,3,0,0,-1,0,0,0
+1,747,749,660,4,0,0,22,0,0,0,-1--1--1,,1|(4534,115)|
+1,748,749,746,100,0,0,22,0,0,0,-1--1--1,,1|(4410,115)|
+11,749,48,4472,115,6,8,34,3,0,0,1,0,0,0
+10,750,annual avoided nonfatal fall case accumulation by group,4472,163,128,40,40,3,0,0,-1,0,0,0
+12,751,48,5199,122,10,8,0,3,0,0,-1,0,0,0
+1,752,754,751,4,0,0,22,0,0,0,-1--1--1,,1|(5114,122)|
+1,753,754,660,100,0,0,22,0,0,0,-1--1--1,,1|(4954,122)|
+11,754,48,5034,122,6,8,34,3,0,0,1,0,0,0
+10,755,annual excess nonfatal fall case accumulation by group,5034,170,128,40,40,3,0,0,-1,0,0,0
+1,756,182,750,0,0,0,0,0,64,0,-1--1--1,,1|(4430,265)|
+1,757,182,755,0,0,0,0,0,64,0,-1--1--1,,1|(4695,261)|
+10,758,cumulative intervention expenditure by group,6460,573,122,42,3,131,0,0,0,0,0,0
+12,759,48,6103,578,10,8,0,3,0,0,-1,0,0,0
+1,760,762,758,4,0,0,22,0,0,0,-1--1--1,,1|(6281,578)|
+1,761,762,759,100,0,0,22,0,0,0,-1--1--1,,1|(6163,578)|
+11,762,48,6219,578,6,8,34,3,0,0,1,0,0,0
+10,763,annual intervention expenditure accumulation by group,6219,626,131,40,40,3,0,0,-1,0,0,0
+1,764,368,763,0,0,0,0,0,64,0,-1--1--1,,1|(6156,571)|
+10,765,cumulative net public payer budget saving by group,3848,603,107,35,3,131,0,0,0,0,0,0
+12,766,48,3522,610,10,8,0,3,0,0,-1,0,0,0
+1,767,769,765,4,0,0,22,0,0,0,-1--1--1,,1|(3693,613)|
+1,768,769,766,100,0,0,22,0,0,0,-1--1--1,,1|(3582,613)|
+11,769,48,3639,613,6,8,34,3,0,0,1,0,0,0
+10,770,annual positive public payer budget saving by group,3639,664,103,43,40,131,0,0,-1,0,0,0
+12,771,48,4147,606,10,8,0,3,0,0,-1,0,0,0
+1,772,774,771,4,0,0,22,0,0,0,-1--1--1,,1|(4095,604)|
+1,773,774,765,100,0,0,22,0,0,0,-1--1--1,,1|(3998,604)|
+11,774,48,4047,604,6,8,34,3,0,0,1,0,0,0
+10,775,annual public payer budget deficit by group,4047,656,82,44,40,131,0,0,-1,0,0,0
+10,776,annual net public payer budget saving by group,3844,763,117,40,8,2,0,3,-1,0,0,0,128-128-128,0-0-0,|18||128-128-128
+1,777,776,770,0,0,0,0,0,64,0,-1--1--1,,1|(3751,717)|
+1,778,776,775,0,0,0,0,0,64,0,-1--1--1,,1|(3935,714)|
+10,779,selected portfolio shared resource saving per participant,5022,2099,124,40,8,3,0,0,0,0,0,0
+1,780,276,779,1,0,0,0,0,64,0,-1--1--1,,1|(4803,2160)|
+10,781,portfolio shared resource saving per participant,5285,2172,98,40,8,2,0,3,-1,0,0,0,128-128-128,0-0-0,|18||128-128-128
+1,782,781,779,0,0,0,0,0,64,0,-1--1--1,,1|(5173,2140)|
+10,783,annual shared resource saving by group,5419,2080,94,40,8,3,0,0,0,0,0,0
+10,784,applied eligible population,5348,1952,84,27,8,2,0,3,-1,0,0,0,128-128-128,0-0-0,|18||128-128-128
+10,785,budget feasible prevention coverage,5167,1989,110,27,8,2,0,3,-1,0,0,0,128-128-128,0-0-0,|18||128-128-128
+1,786,785,783,0,0,0,0,0,64,0,-1--1--1,,1|(5276,2028)|
+1,787,779,783,0,0,0,0,0,64,0,-1--1--1,,1|(5228,2089)|
+1,788,784,783,0,0,0,0,0,64,0,-1--1--1,,1|(5375,2003)|
+10,789,cumulative shared resource saving by group,5583,2214,130,42,3,131,0,0,0,0,0,0
+12,790,48,5580,1955,10,8,0,3,0,0,-1,0,0,0
+1,791,793,789,4,0,0,22,0,0,0,-1--1--1,,1|(5580,2122)|
+1,792,793,790,100,0,0,22,0,0,0,-1--1--1,,1|(5580,2011)|
+11,793,48,5580,2066,8,6,33,3,0,0,4,0,0,0
+10,794,annual shared resource saving accumulation by group,5707,2066,119,40,40,3,0,0,-1,0,0,0
+1,795,783,794,0,0,0,0,0,64,0,-1--1--1,,1|(5543,2073)|
+10,796,selected portfolio switch,3794,954,87,27,8,2,0,3,-1,0,0,0,128-128-128,0-0-0,|18||128-128-128
+10,797,selected portfolio burden capacity factor,3777,1190,114,27,8,3,0,0,0,0,0,0
+1,798,574,797,0,0,0,0,0,64,0,-1--1--1,,1|(3722,1264)|
+1,799,796,797,1,0,0,0,0,64,0,-1--1--1,,1|(3833,1081)|
+10,800,portfolio extra health interaction effect,3553,949,114,27,8,2,0,3,-1,0,0,0,128-128-128,0-0-0,|18||128-128-128
+10,801,selected portfolio extra health interaction effect,3743,840,121,27,8,3,0,0,0,0,0,0
+1,802,800,801,0,0,0,0,0,64,0,-1--1--1,,1|(3641,898)|
+1,803,796,801,0,0,0,0,0,64,0,-1--1--1,,1|(3771,903)|
+///---\\\
+:L<%^E!@
+1:P5O_HIGH.vdf
+1:P5O_ZERO.vdf
+1:P5O_LOW.vdf
+1:P5O_MAIN.vdf
+9:P5O_HIGH
+22:$,Dollar,Dollars,$s
+22:Hour,Hours
+22:Month,Months
+22:Person,People,Persons
+22:Unit,Units
+22:Week,Weeks
+22:Year,Years
+22:Day,Days
+13:P5O_HIGH_DATA
+18:P5O_HIGH.vsc
+20:P5O_population_burden.lst
+15:0,0,0,0,0,0
+19:37,0
+27:2,
+34:0,
+4:Time
+5:joint search age sex budget allocation share[Age,Sex]
+24:2015
+25:2045
+26:2045
+6:A75 79
+6:C01
+6:ED TR
+6:Hospitalized
+6:Male
+6:P C01
